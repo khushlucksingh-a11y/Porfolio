@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Academic Excellence — Structured Writing Assistant</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root{
+      --bg-0: #f5f7fa;
+      --panel: #ffffff;
+      --primary: #2c3e50;
+      --secondary: #3498db;
+      --accent: #e74c3c;
+      --muted: #6b7280;
+      --glass: rgba(255,255,255,0.7);
+      --success: #16a085;
+      --radius: 12px;
+      --maxw: 1100px;
+      --shadow: 0 8px 30px rgba(12, 20, 30, 0.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#eef2f7 0%, #dfe9f3 100%);
+      color:var(--primary);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding-bottom:40px;
+    }
+
+    /* Header */
+    header{
+      background:linear-gradient(90deg,var(--primary), #1f2a36);
+      color: #fff;
+      position:sticky; top:0; z-index:40;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      padding:14px 18px;
+    }
+    .header-inner{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:46px;height:46px;border-radius:10px;
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,var(--secondary),#5a7bd8);
+      box-shadow: 0 6px 18px rgba(24,40,80,0.12);
+      font-size:20px;color:white;
+    }
+    .brand h1{font-size:1.05rem;margin:0;font-weight:700;letter-spacing:0.2px}
+    nav{display:flex;gap:8px;align-items:center}
+    nav a{color:rgba(255,255,255,0.92);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;opacity:0.95}
+    nav a:hover{background:rgba(255,255,255,0.06)}
+
+    /* Layout */
+    .wrap{max-width:var(--maxw);margin:22px auto;padding:0 18px;display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
+    main{min-width:0}
+    aside{min-width:0}
+
+    .panel{
+      background:var(--panel);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(44,62,80,0.04);
+    }
+
+    /* Hero */
+    .hero{
+      background: linear-gradient(90deg,#4b6cb7,#182848);
+      color:white;padding:28px;border-radius:14px;margin-bottom:16px;
+      box-shadow:0 10px 30px rgba(22,34,64,0.12);
+    }
+    .hero h2{margin:0 0 8px 0;font-family:Nunito, Inter, sans-serif;font-size:1.85rem}
+    .hero p{margin:0 0 14px;color:rgba(255,255,255,0.92);max-width:860px}
+
+    .btn{display:inline-block;background:linear-gradient(90deg,var(--secondary),#5a7bd8);color:white;padding:10px 14px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--primary);border:1px solid rgba(0,0,0,0.06)}
+    .btn.small{padding:8px 10px;font-size:0.9rem;border-radius:8px}
+
+    /* Subjects */
+    .subjects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:8px}
+    .subject-card{border-radius:12px;padding:0;overflow:hidden;border:1px solid rgba(44,62,80,0.04);background:linear-gradient(180deg,#fff,#fbfdff)}
+    .subject-header{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(90deg,rgba(52,152,219,0.06),transparent)}
+    .subject-header h3{margin:0;font-size:1rem}
+    .subject-body{padding:14px 16px}
+    .subject-body p{margin:0 0 8px;color:var(--muted)}
+    .expand-btn{background:rgba(44,62,80,0.06);border:none;padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:700}
+
+    .model-answer{display:none;padding:12px;background: #f7fbff;border-top:1px dashed rgba(44,62,80,0.03)}
+    .model-answer .section{padding:10px;border-radius:8px;margin-bottom:8px}
+    .intro{background:linear-gradient(90deg,#e8f4fc,#f7fbff);border-left:4px solid var(--secondary)}
+    .body{background:linear-gradient(90deg,#fffaf0,#fffdf8);border-left:4px solid #f39c12}
+    .conc{background:linear-gradient(90deg,#ecf9f2,#f7fffb);border-left:4px solid var(--success)}
+
+    .techniques span{display:inline-block;background:#f0f4fa;padding:6px 8px;border-radius:8px;margin-right:6px;font-size:0.9rem;color:var(--muted)}
+
+    /* Tools area */
+    .tools-layout{display:grid;grid-template-columns:1fr;gap:12px}
+    .tool-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+    .tool-tab{padding:8px 12px;border-radius:10px;background:#f4f6f8;border:1px solid rgba(44,62,80,0.03);cursor:pointer;font-weight:600}
+    .tool-tab.active{background:linear-gradient(90deg,var(--secondary),#5a7bd8);color:white;box-shadow:0 6px 16px rgba(50,80,160,0.08)}
+
+    textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(12,20,30,0.06);min-height:110px;font-family:inherit;resize:vertical}
+    .draft-view{white-space:pre-wrap;padding:12px;border-radius:8px;border:1px dashed rgba(12,20,30,0.04);min-height:80px;background:linear-gradient(180deg,#fff,#fbfeff)}
+
+    .hl-intro{background:linear-gradient(90deg, rgba(53,128,236,0.12), rgba(53,128,236,0.04));padding:3px 6px;border-radius:6px}
+    .hl-body{background:linear-gradient(90deg, rgba(53,128,236,0.06), rgba(22,204,173,0.06));padding:3px 6px;border-radius:6px}
+    .hl-conc{background:linear-gradient(90deg, rgba(22,204,173,0.06), rgba(124,58,237,0.06));padding:3px 6px;border-radius:6px}
+
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:8px;border-bottom:1px solid rgba(12,20,30,0.04);text-align:left;font-size:0.95rem}
+
+    /* Sidebar quick actions */
+    .sidebar .mini{display:flex;flex-direction:column;gap:8px}
+    .chip{display:inline-block;padding:8px 10px;border-radius:999px;background:#f4f6f8;border:1px solid rgba(12,20,30,0.03);cursor:pointer;font-weight:600}
+    .chip.active{background:linear-gradient(90deg,var(--secondary),#5a7bd8);color:white;border:0}
+
+    /* footer */
+    footer{max-width:var(--maxw);margin:26px auto 8px;padding:0 18px;text-align:center;color:var(--muted);font-size:0.95rem}
+
+    @media (max-width:1000px){
+      .wrap{grid-template-columns:1fr}
+      aside{order:2}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo"><i class="fas fa-graduation-cap"></i></div>
+        <div>
+          <h1>Academic Excellence</h1>
+          <div style="font-size:0.85rem;color:rgba(255,255,255,0.85);margin-top:3px">Structured Writing Assistant</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#samples">Samples</a>
+        <a href="#tools">Tools</a>
+        <a href="#extras">Extras</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <main>
+      <!-- Hero -->
+      <section class="hero panel">
+        <h2>Master the Art of Academic Writing</h2>
+        <p>Interactive, subject-specific model answers plus tools that highlight structure, check evidence, normalize IP data, and coach conclusions.</p>
+        <div style="margin-top:12px">
+          <button class="btn" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">Try the Tools</button>
+          <button class="btn small ghost" onclick="document.getElementById('samples').scrollIntoView({behavior:'smooth'})" style="margin-left:8px">View Samples</button>
+        </div>
+      </section>
+
+      <!-- Samples -->
+      <section id="samples" class="panel" style="margin-top:14px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div>
+            <h2 style="margin:0 0 6px 0">Subject-wise Model Answers</h2>
+            <div style="color:var(--muted)">Expandable model answers: Introduction • Body • Conclusion • Techniques</div>
+          </div>
+          <div>
+            <button class="btn small" id="load-samples">Load Example Inputs</button>
+          </div>
+        </div>
+
+        <div class="subjects-grid" style="margin-top:14px">
+
+          <!-- English -->
+          <article class="subject-card">
+            <div class="subject-header">
+              <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#9b59b6,#7b3fb6);display:flex;align-items:center;justify-content:center;color:white"><i class="fas fa-book"></i></div>
+              <div>
+                <h3>English Literature — Sonnets & Imagery</h3>
+                <div style="font-size:0.9rem;color:var(--muted)">Imagery, tone and theme analysis</div>
+              </div>
+            </div>
+            <div class="subject-body">
+              <p>How imagery and tone contribute to theme development in Shakespeare's sonnets.</p>
+              <div style="display:flex;gap:8px">
+                <button class="expand-btn" data-target="eng-model">View Model Answer</button>
+                <button class="btn small ghost" onclick="copyText('eng-model')">Copy</button>
+              </div>
+              <div id="eng-model" class="model-answer" aria-hidden="true">
+                <div class="section intro"><strong>Introduction</strong><br>Shakespeare's sonnets use vivid imagery and shifting tones to explore love, time and mortality. The poems establish context quickly and present a central thesis about change and enduring emotion.</div>
+                <div class="section body"><strong>Body</strong><br>Nature imagery—like seasons and summer—works to contrast permanence with decay. Metaphors and legal imagery (e.g., "marriage of true minds") reinforce the poem's arguments about love's endurance or fragility.</div>
+                <div class="section conc"><strong>Conclusion</strong><br>Shakespeare's strategic use of imagery and tone compresses complex emotions into concise arguments, leaving readers with a refined understanding of the sonnet's central idea.</div>
+                <div class="techniques" style="margin-top:6px"><strong>Techniques:</strong> <span>Imagery</span> <span>Tone shifts</span> <span>Metaphor</span> <span>Symbolism</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- History -->
+          <article class="subject-card">
+            <div class="subject-header">
+              <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#e67e22,#d36b2f);display:flex;align-items:center;justify-content:center;color:white"><i class="fas fa-landmark"></i></div>
+              <div>
+                <h3>History — Mesopotamian City Life</h3>
+                <div style="font-size:0.9rem;color:var(--muted)">Urbanisation, institutions and influence</div>
+              </div>
+            </div>
+            <div class="subject-body">
+              <p>Examine the key features of Mesopotamian civilisation and their lasting influence.</p>
+              <div style="display:flex;gap:8px">
+                <button class="expand-btn" data-target="hist-model">View Model Answer</button>
+                <button class="btn small ghost" onclick="copyText('hist-model')">Copy</button>
+              </div>
+              <div id="hist-model" class="model-answer" aria-hidden="true">
+                <div class="section intro"><strong>Introduction</strong><br>Mesopotamia — between the Tigris and Euphrates — produced foundational urban institutions, writing systems, and legal codes that shaped later civilisations.</div>
+                <div class="section body"><strong>Body</strong><br>Developments such as cuneiform allowed record-keeping; irrigation supported agricultural surplus; ziggurats signalled religious authority; and Hammurabi-style codes structured social order.</div>
+                <div class="section conc"><strong>Conclusion</strong><br>Mesopotamian innovations in administration, law and architecture created models that spread across the ancient Near East and informed later urban societies.</div>
+                <div class="techniques" style="margin-top:6px"><strong>Techniques:</strong> <span>Cause & effect</span> <span>Contextual evidence</span> <span>Concise examples</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Political Science -->
+          <article class="subject-card">
+            <div class="subject-header">
+              <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#c0392b,#a83229);display:flex;align-items:center;justify-content:center;color:white"><i class="fas fa-balance-scale"></i></div>
+              <div>
+                <h3>Political Science — Fundamental Rights</h3>
+                <div style="font-size:0.9rem;color:var(--muted)">Rights against exploitation & constitutional safeguards</div>
+              </div>
+            </div>
+            <div class="subject-body">
+              <p>Discuss Fundamental Rights in the Indian Constitution with reference to rights against exploitation.</p>
+              <div style="display:flex;gap:8px">
+                <button class="expand-btn" data-target="pol-model">View Model Answer</button>
+                <button class="btn small ghost" onclick="copyText('pol-model')">Copy</button>
+              </div>
+              <div id="pol-model" class="model-answer" aria-hidden="true">
+                <div class="section intro"><strong>Introduction</strong><br>Part III of the Indian Constitution guarantees Fundamental Rights, including Articles 23 and 24, which prohibit trafficking, forced labour and employment of children in hazardous industries.</div>
+                <div class="section body"><strong>Body</strong><br>Article 23 outlaws bonded labour and trafficking, while Article 24 protects children; these provisions reflect the Constitution's emphasis on dignity and social justice, though implementation has been uneven at times.</div>
+                <div class="section conc"><strong>Conclusion</strong><br>Anti-exploitation rights demonstrate constitutional commitment to protect vulnerable groups; continued enforcement and policy action ensure these rights are realized practically.</div>
+                <div class="techniques" style="margin-top:6px"><strong>Techniques:</strong> <span>Article references</span> <span>Balance analysis</span> <span>Evidence integration</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Physical Education -->
+          <article class="subject-card">
+            <div class="subject-header">
+              <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#16a085,#12997a);display:flex;align-items:center;justify-content:center;color:white"><i class="fas fa-dumbbell"></i></div>
+              <div>
+                <h3>Physical Education — Sports Psychology</h3>
+                <div style="font-size:0.9rem;color:var(--muted)">Mental factors in performance</div>
+              </div>
+            </div>
+            <div class="subject-body">
+              <p>Key mental skills and training methods that support sporting performance.</p>
+              <div style="display:flex;gap:8px">
+                <button class="expand-btn" data-target="pe-model">View Model Answer</button>
+                <button class="btn small ghost" onclick="copyText('pe-model')">Copy</button>
+              </div>
+              <div id="pe-model" class="model-answer" aria-hidden="true">
+                <div class="section intro"><strong>Introduction</strong><br>Sports psychology studies motivation, confidence and attention — mental skills that directly affect athletic performance.</div>
+                <div class="section body"><strong>Body</strong><br>Techniques like visualization, goal-setting and relaxation reduce anxiety and enhance focus. Building routines increases consistency under pressure.</div>
+                <div class="section conc"><strong>Conclusion</strong><br>Integrating mental training with physical preparation yields more reliable peak performances and career longevity.</div>
+                <div class="techniques" style="margin-top:6px"><strong>Techniques:</strong> <span>Visualization</span> <span>Goal-setting</span> <span>Resilience training</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Informatics Practices -->
+          <article class="subject-card">
+            <div class="subject-header">
+              <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#2980b9,#2775a8);display:flex;align-items:center;justify-content:center;color:white"><i class="fas fa-database"></i></div>
+              <div>
+                <h3>Informatics Practices — 1NF Normalization</h3>
+                <div style="font-size:0.9rem;color:var(--muted)">Atomic values and table design</div>
+              </div>
+            </div>
+            <div class="subject-body">
+              <p>Why 1NF matters; example of converting multi-valued cells into atomic rows.</p>
+              <div style="display:flex;gap:8px">
+                <button class="expand-btn" data-target="ip-model">View Model Answer</button>
+                <button class="btn small ghost" onclick="copyText('ip-model')">Copy</button>
+              </div>
+              <div id="ip-model" class="model-answer" aria-hidden="true">
+                <div class="section intro"><strong>Introduction</strong><br>1NF (First Normal Form) requires each attribute to hold atomic values and for rows to be uniquely identifiable.</div>
+                <div class="section body"><strong>Body</strong><br>If a student record stores "Math|Science|Art" in a single cell, 1NF requires separate rows: (101,John,Math), (101,John,Science), etc. This avoids redundancy and update anomalies.</div>
+                <div class="section conc"><strong>Conclusion</strong><br>1NF is the foundation of reliable relational design and reduces data anomalies during updates.</div>
+                <div class="techniques" style="margin-top:6px"><strong>Techniques:</strong> <span>Examples</span> <span>Stepwise explanation</span></div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Tools -->
+      <section id="tools" class="panel" style="margin-top:16px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div>
+            <h2 style="margin:0 0 6px 0">Writing Improvement Tools</h2>
+            <div style="color:var(--muted)">Auto-structure highlighter, evidence analyzer, 1NF normalizer, Mesopotamian mapper, rubric coach, printable sheet.</div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <div class="tool-tabs" role="tablist" style="margin-right:8px">
+              <div class="tool-tab active" data-tab="structure">Structure</div>
+              <div class="tool-tab" data-tab="evidence">Evidence</div>
+              <div class="tool-tab" data-tab="ip">1NF</div>
+              <div class="tool-tab" data-tab="meso">Mesopotamia</div>
+              <div class="tool-tab" data-tab="rubric">Rubric</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tools-layout" style="margin-top:12px">
+          <!-- Structure Highlighter -->
+          <div class="tool-content active" id="structure-tool">
+            <label style="font-weight:700">Question</label>
+            <textarea id="q-structure" placeholder="Paste the question (e.g., 'Explain the significance of Mesopotamian city life')."></textarea>
+            <label style="font-weight:700;margin-top:8px">Draft answer</label>
+            <textarea id="draft-structure" placeholder="Paste the student's answer here for tagging and outline suggestions."></textarea>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn" id="suggest-outline">Suggest Outline</button>
+              <button class="btn ghost" id="tag-draft">Tag Draft</button>
+              <button class="btn ghost" id="clear-draft">Clear</button>
+            </div>
+
+            <div style="margin-top:12px">
+              <strong>Suggested Outline</strong>
+              <div id="outline" class="draft-view" style="margin-top:8px"></div>
+            </div>
+
+            <div style="margin-top:12px">
+              <strong>Tagged Draft</strong>
+              <div id="tagged" class="draft-view" style="margin-top:8px"></div>
+            </div>
+          </div>
+
+          <!-- Evidence Analyzer -->
+          <div class="tool-content" id="evidence-tool" style="display:none">
+            <label style="font-weight:700">Text to analyze</label>
+            <textarea id="evidence-input" placeholder="Paste answer or paragraph to check evidence markers (examples, dates, case names, 'for example', numbers)."></textarea>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn" id="run-evidence">Run</button>
+              <button class="btn ghost" id="clear-evidence">Clear</button>
+            </div>
+
+            <div style="display:flex;gap:12px;margin-top:12px;align-items:flex-start">
+              <div style="flex:1" class="panel" aria-live="polite">
+                <div><strong>Evidence count:</strong> <span id="e-count">0</span></div>
+                <div style="margin-top:6px"><strong>Concrete examples:</strong> <span id="e-examples">0</span></div>
+                <div style="margin-top:6px"><strong>Numbers/dates:</strong> <span id="e-nums">0</span></div>
+                <div style="margin-top:8px;color:var(--muted)"><small>Tip: Add a specific example or date to strengthen a weak paragraph.</small></div>
+              </div>
+
+              <div style="min-width:220px">
+                <div class="panel">
+                  <strong>Quick fix suggestions</strong>
+                  <div id="e-suggestions" style="margin-top:8px;color:var(--muted)">Run analysis to see suggestions.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1NF Transformer -->
+          <div class="tool-content" id="ip-tool" style="display:none">
+            <label style="font-weight:700">CSV-like input (header + rows)</label>
+            <textarea id="ip-input" placeholder="Example:
+StudentID,Name,Subjects
+101,John,Math|Science|Art
+102,Mary,Math|English"></textarea>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn" id="run-1nf">Normalize to 1NF</button>
+              <button class="btn ghost" id="clear-1nf">Clear</button>
+            </div>
+            <div id="ip-output" class="draft-view" style="margin-top:12px"></div>
+          </div>
+
+          <!-- Mesopotamian Mapper -->
+          <div class="tool-content" id="meso-tool" style="display:none">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <div class="chip" data-key="ziggurat">Ziggurat</div>
+              <div class="chip" data-key="irrigation">Irrigation</div>
+              <div class="chip" data-key="crafts">Craft Quarters</div>
+              <div class="chip" data-key="law">Legal Codes</div>
+              <div class="chip" data-key="trade">Trade Networks</div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <button class="btn" id="gen-meso">Generate Paragraph</button>
+              <button class="btn ghost" id="clear-meso">Clear</button>
+            </div>
+            <div id="meso-output" class="draft-view" style="margin-top:12px"></div>
+          </div>
+
+          <!-- Rubric & Conclusion Coach -->
+          <div class="tool-content" id="rubric-tool" style="display:none">
+            <label style="font-weight:700">Paste full answer to grade</label>
+            <textarea id="rubric-input" placeholder="Paste student's full answer for a quick rubric score and conclusion suggestions."></textarea>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn" id="grade-btn">Grade & Coach</button>
+              <button class="btn ghost" id="clear-rubric">Clear</button>
+            </div>
+            <div id="rubric-output" class="draft-view" style="margin-top:12px"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Extras (printable sheet generator) -->
+      <section id="extras" class="panel" style="margin-top:16px">
+        <h2 style="margin:0 0 6px 0">Extras</h2>
+        <div style="color:var(--muted);margin-bottom:12px">Print-ready revision sheet and conclusion line variants.</div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <textarea id="pp-q" placeholder="Question (for printable sheet)"></textarea>
+          <textarea id="pp-outline" placeholder="Outline (short)"></textarea>
+        </div>
+        <textarea id="pp-model" placeholder="Model answer (for printable sheet)" style="margin-top:8px"></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn" id="make-pdf">Open Printable Sheet</button>
+          <button class="btn ghost" id="clear-print">Clear</button>
+        </div>
+      </section>
+    </main>
+
+    <aside>
+      <div class="panel sidebar">
+        <h3 style="margin:0 0 8px 0">Quick Actions</h3>
+        <div class="mini">
+          <button class="btn" id="load-defaults">Load Model Samples & Inputs</button>
+          <button class="btn ghost" id="copy-outline">Copy Suggested Outline</button>
+          <button class="btn ghost" id="clear-all">Clear All Inputs</button>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:12px">
+        <h3 style="margin:0 0 8px 0">Live Rubric Snapshot</h3>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div>Structure: <strong id="s-structure">—</strong></div>
+          <div>Evidence: <strong id="s-evidence">—</strong></div>
+          <div>Clarity: <strong id="s-clarity">—</strong></div>
+          <div>Conclusion: <strong id="s-conclusion">—</strong></div>
+          <div style="margin-top:6px">Predicted band: <div style="font-size:1.15rem;font-weight:800;color:var(--secondary)" id="s-band">—</div></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:12px;text-align:center">
+        <small style="color:var(--muted)">Built from your samples. Use responsibly. © Academic Excellence</small>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div>Need changes or a separate CSS / JS file? Tell me what to tweak.</div>
+  </footer>
+
+  <script>
+    /* ---------- Utilities ---------- */
+    function $(sel, root=document) { return root.querySelector(sel); }
+    function $all(sel, root=document) { return Array.from(root.querySelectorAll(sel)); }
+    function escapeHtml(s=''){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function copyText(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      const text = el.innerText || el.textContent || el.value || '';
+      navigator.clipboard?.writeText(text).then(()=>alert('Copied to clipboard'));
+    }
+
+    /* ---------- Expandable model answers ---------- */
+    $all('.expand-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=> {
+        const id = btn.getAttribute('data-target');
+        const el = document.getElementById(id);
+        if(!el) return;
+        const visible = el.style.display === 'block';
+        el.style.display = visible ? 'none' : 'block';
+        btn.textContent = visible ? 'View Model Answer' : 'Hide Model Answer';
+      });
+    });
+
+    /* ---------- Tool tabbing ---------- */
+    $all('.tool-tab').forEach(tab=>{
+      tab.addEventListener('click', ()=>{
+        $all('.tool-tab').forEach(t=>t.classList.remove('active'));
+        tab.classList.add('active');
+        const name = tab.dataset.tab;
+        $all('.tool-content').forEach(c=>c.style.display='none');
+        // map names to tool-content ids
+        const map = {structure: 'structure-tool', evidence:'evidence-tool', ip:'ip-tool', meso:'meso-tool', rubric:'rubric-tool'};
+        const id = map[name];
+        if(id) document.getElementById(id).style.display = 'block';
+      });
+    });
+
+    /* ---------- Structure: outline suggestion ---------- */
+    function suggestOutline(question){
+      const q = (question||'').toLowerCase();
+      const cmds = ['explain','discuss','analyse','analyze','compare','evaluate','describe','justify','critically'];
+      const found = cmds.find(c=>q.includes(c)) || 'answer';
+      return `I. Introduction\n - Define key term(s) and set context.\n - State your thesis / main line of argument.\n\nII. Main point 1\n - Explanation\n - Evidence / example\n\nIII. Main point 2\n - Explanation\n - Evidence / example\n\nIV. Main point 3 (if required)\n - Counterpoint or extra evidence\n\nV. Short conclusion\n - Summarise and give a final insight or implication.\n\n(Command detected: ${found})`;
+    }
+
+    $('#suggest-outline').addEventListener('click', ()=>{
+      const q = $('#q-structure').value.trim();
+      $('#outline').innerText = suggestOutline(q);
+    });
+
+    /* ---------- Tagging draft: simple heuristic ---------- */
+    $('#tag-draft').addEventListener('click', ()=>{
+      const draft = $('#draft-structure').value.trim();
+      if(!draft){ $('#tagged').innerText = 'Paste a draft first.'; return; }
+      const paras = draft.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);
+      if(paras.length===0){ $('#tagged').innerText='No content found.'; return; }
+      const mapped = paras.map((p,i)=>{
+        const text = escapeHtml(p);
+        if(i===0) return `<div class="hl-intro">${text}</div>`;
+        if(i===paras.length-1) return `<div class="hl-conc">${text}</div>`;
+        return `<div class="hl-body">${text}</div>`;
+      }).join('\n\n');
+      $('#tagged').innerHTML = mapped;
+
+      // Live rubric snapshot
+      $('#s-structure').innerText = paras.length>=3 ? 'Good' : 'Weak';
+      $('#s-conclusion').innerText = (paras[paras.length-1] && paras[paras.length-1].length>40) ? 'Strong' : 'Weak';
+      $('#s-band').innerText = paras.length>=3 ? 'A-B' : 'C';
+    });
+
+    $('#clear-draft').addEventListener('click', ()=>{ $('#draft-structure').value=''; $('#tagged').innerHTML=''; $('#outline').innerText=''; });
+
+    /* ---------- Evidence Analyzer ---------- */
+    function analyzeEvidence(text){
+      const lower = (text||'').toLowerCase();
+      // markers for evidence and numbers
+      const examples = (lower.match(/for example|for instance|e\.g\.|eg|such as|study|research|according to|reported|case|example/g) || []).length;
+      const nums = (text.match(/\b\d{1,4}\b|\d+%/g) || []).length;
+      const articleMentions = (text.match(/\b(article|article\s+\d+|hammurabi)\b/gi) || []).length;
+      const total = examples + nums + articleMentions;
+      return {total, examples, nums, articleMentions};
+    }
+
+    $('#run-evidence').addEventListener('click', ()=>{
+      const txt = $('#evidence-input').value || '';
+      const r = analyzeEvidence(txt);
+      $('#e-count').innerText = r.total;
+      $('#e-examples').innerText = r.examples;
+      $('#e-nums').innerText = r.nums;
+      const suggestions = [];
+      if(r.total < 2) suggestions.push('Add a concrete example or a date.');
+      if(r.examples < 1) suggestions.push('Use phrases like "for example" or quote a case/study.');
+      if(r.nums < 1) suggestions.push('Insert at least one relevant number or date where available.');
+      $('#e-suggestions').innerText = suggestions.length ? suggestions.join(' ') : 'Evidence seems adequate.';
+      $('#s-evidence').innerText = r.total>=2 ? 'Good' : 'Low';
+    });
+    $('#clear-evidence').addEventListener('click', ()=>{ $('#evidence-input').value=''; $('#e-count').innerText='0'; $('#e-examples').innerText='0'; $('#e-nums').innerText='0'; $('#e-suggestions').innerText='Run analysis to see suggestions.'; $('#s-evidence').innerText='—'; });
+
+    /* ---------- 1NF Transformer ---------- */
+    $('#run-1nf').addEventListener('click', ()=>{
+      const raw = $('#ip-input').value.trim();
+      if(!raw){ $('#ip-output').innerText = 'Paste CSV-like data first.'; return; }
+      const lines = raw.split('\n').map(l=>l.trim()).filter(Boolean);
+      const headers = lines[0].split(',').map(h=>h.trim());
+      const rows = [];
+      for(let i=1;i<lines.length;i++){
+        const cols = lines[i].split(',').map(c=>c.trim());
+        const obj = {};
+        headers.forEach((h,idx)=>obj[h] = cols[idx] || '');
+        // detect multi-valued column
+        const multiKey = headers.find(h=> obj[h] && (obj[h].includes('|') || obj[h].includes(';') || obj[h].includes('/')));
+        if(!multiKey){ rows.push(obj); }
+        else{
+          const values = obj[multiKey].split(/\||;|\//).map(v=>v.trim()).filter(Boolean);
+          values.forEach(v=>{
+            const copy = {...obj}; copy[multiKey] = v; rows.push(copy);
+          });
+        }
+      }
+      // render table
+      const head = `<thead><tr>${headers.map(h=>`<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>`;
+      const body = `<tbody>${rows.map(r => `<tr>${headers.map(h=>`<td>${escapeHtml(r[h]||'')}</td>`).join('')}</tr>`).join('')}</tbody>`;
+      $('#ip-output').innerHTML = `<div style="overflow:auto"><table>${head}${body}</table></div>`;
+    });
+    $('#clear-1nf').addEventListener('click', ()=>{ $('#ip-input').value=''; $('#ip-output').innerHTML=''; });
+
+    /* ---------- Mesopotamian mapper ---------- */
+    const mesoMap = {
+      ziggurat: 'Ziggurats were monumental religious structures that dominated city skylines and acted as ritual and administrative centers.',
+      irrigation: 'Extensive irrigation systems enabled agricultural surplus, supporting dense urban populations and craft specialization.',
+      crafts: 'Craft quarters produced pottery, textiles and metalwork, showing early occupational specialization and trade goods.',
+      law: 'Codified laws, for example Hammurabi-style codes, regulated social relations and commerce, increasing predictability.',
+      trade: 'Riverine and overland trade networks linked cities and spread material culture and technologies across regions.'
+    };
+    $all('.chip').forEach(ch=> ch.addEventListener('click', ()=> ch.classList.toggle('active')));
+
+    $('#gen-meso').addEventListener('click', ()=>{
+      const active = $all('.chip.active').map(c=>c.dataset.key);
+      if(active.length===0){ $('#meso-output').innerText = 'Select one or more features.'; return; }
+      const parts = active.map(k => mesoMap[k]).filter(Boolean);
+      const sentence = `Mesopotamian cities combined ${active.join(', ')}. ${parts.join(' ')} This integration of religion, economy and law helped cities become durable centers of civilization.`;
+      $('#meso-output').innerHTML = `<strong>Generated paragraph</strong><div style="margin-top:8px">${escapeHtml(sentence)}</div>`;
+    });
+    $('#clear-meso').addEventListener('click', ()=>{ $all('.chip.active').forEach(c=>c.classList.remove('active')); $('#meso-output').innerHTML=''; });
+
+    /* ---------- Rubric & Conclusion Coach ---------- */
+    $('#grade-btn').addEventListener('click', ()=>{
+      const text = $('#rubric-input').value.trim();
+      if(!text){ $('#rubric-output').innerText = 'Paste an answer to grade.'; return; }
+      const paras = text.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);
+      const structureScore = paras.length >= 3 ? 8 : 4;
+      const evidenceScore = analyzeEvidence(text).total >= 2 ? 8 : 4;
+      const clarityScore = text.length > 150 ? 8 : 5;
+      const conclusionScore = (paras[paras.length-1] || '').length > 40 ? 8 : 4;
+      const avg = Math.round((structureScore + evidenceScore + clarityScore + conclusionScore) / 4);
+      const band = avg >= 7 ? 'A' : avg >= 5 ? 'B' : 'C';
+      const suggests = [];
+      if(paras.length < 3) suggests.push('Add a distinct introduction and conclusion.');
+      if(analyzeEvidence(text).total < 2) suggests.push('Insert concrete examples/dates.');
+      if(!(/[.!?]$/.test(paras[paras.length-1] || ''))) suggests.push('End with a firmer concluding sentence.');
+
+      const conclVariants = [
+        'In conclusion, the evidence supports the central argument and calls for continued focus on the proposed measures.',
+        'To sum up, the discussed points reaffirm the thesis and point to practical policy implications.',
+        'Thus, the balance of arguments suggests that immediate action will strengthen the position outlined above.'
+      ];
+
+      $('#rubric-output').innerHTML = `<div><strong>Predicted band:</strong> ${band} (${avg}/10)</div>
+        <div style="margin-top:8px"><strong>Notes:</strong><ul>${suggests.map(s=>`<li>${escapeHtml(s)}</li>`).join('')}</ul></div>
+        <div style="margin-top:8px"><strong>Conclusion coach (choose one):</strong><ol>${conclVariants.map(c=>`<li>${escapeHtml(c)}</li>`).join('')}</ol></div>`;
+
+      // update sidebar
+      $('#s-structure').innerText = structureScore >= 7 ? 'Good' : 'Improve';
+      $('#s-evidence').innerText = evidenceScore >= 7 ? 'Good' : 'Low';
+      $('#s-clarity').innerText = clarityScore >= 7 ? 'Good' : 'Soso';
+      $('#s-conclusion').innerText = conclusionScore >= 7 ? 'Strong' : 'Weak';
+      $('#s-band').innerText = band;
+    });
+    $('#clear-rubric').addEventListener('click', ()=>{ $('#rubric-input').value=''; $('#rubric-output').innerHTML=''; });
+
+    /* ---------- Printable revision sheet ---------- */
+    $('#make-pdf').addEventListener('click', ()=>{
+      const q = $('#pp-q').value || 'Question';
+      const o = $('#pp-outline').value || 'Outline';
+      const m = $('#pp-model').value || 'Model answer';
+      const html = `<!doctype html><html><head><meta charset="utf-8"><title>Revision Sheet</title>
+        <style>body{font-family:Inter,Arial;padding:24px;color:#111}h1{font-size:18px;margin-bottom:8px}pre{white-space:pre-wrap;font-size:14px;background:#f7f9fc;padding:12px;border-radius:8px;border:1px solid #eee}</style></head><body>
+        <h1>Revision Sheet</h1><h2>Question</h2><pre>${escapeHtml(q)}</pre><h2>Outline</h2><pre>${escapeHtml(o)}</pre><h2>Model Answer</h2><pre>${escapeHtml(m)}</pre></body></html>`;
+      const w = window.open('', '_blank', 'noopener');
+      w.document.write(html);
+      w.document.close();
+    });
+    $('#clear-print').addEventListener('click', ()=>{ $('#pp-q').value=''; $('#pp-outline').value=''; $('#pp-model').value=''; });
+
+    /* ---------- Sidebar quick actions ---------- */
+    $('#load-defaults').addEventListener('click', ()=>{
+      // fill example inputs
+      $('#q-structure').value = 'Explain the significance of Mesopotamian city life. What were the main features and how did they influence later societies?';
+      $('#draft-structure').value = 'Mesopotamian cities had ziggurats, irrigation systems, craft quarters and codified laws. They supported trade and specialised crafts and influenced later city planning and governance.';
+      $('#evidence-input').value = "For instance, Hammurabi's code (c.1754 BCE) and documented trade networks; 1750 BCE dates show long-distance contact.";
+      $('#ip-input').value = 'StudentID,Name,Subjects\n101,John,Math|Science|Art\n102,Mary,Math|English';
+      $('#pp-q').value = 'Explain the significance of Mesopotamian city life.';
+      $('#pp-outline').value = 'Intro • Ziggurats • Irrigation & surplus • Law & administration • Conclusion';
+      $('#pp-model').value = 'Mesopotamian cities combined monumental religious architecture, irrigation-based agriculture, specialised crafts and codified laws. Together these elements supported urban complexity and set templates adopted across the ancient Near East.';
+      alert('Loaded example inputs into tools.');
+    });
+
+    $('#copy-outline').addEventListener('click', ()=>{
+      const text = $('#outline').innerText || '';
+      if(!text) return alert('No suggested outline to copy.');
+      navigator.clipboard.writeText(text).then(()=>alert('Outline copied to clipboard.'));
+    });
+
+    $('#clear-all').addEventListener('click', ()=>{
+      const ids = ['q-structure','draft-structure','evidence-input','ip-input','pp-q','pp-outline','pp-model','rubric-input'];
+      ids.forEach(id=>{ const el = document.getElementById(id); if(el) el.value=''; });
+      $('#tagged').innerHTML=''; $('#outline').innerText=''; $('#ip-output').innerHTML=''; $('#meso-output').innerHTML=''; $('#rubric-output').innerHTML=''; $('#e-suggestions').innerText='Run analysis to see suggestions.';
+      $all('.chip.active').forEach(c=>c.classList.remove('active'));
+      $('#s-structure').innerText='—'; $('#s-evidence').innerText='—'; $('#s-clarity').innerText='—'; $('#s-conclusion').innerText='—'; $('#s-band').innerText='—';
+    });
+
+    /* ---------- Load sample model answers into DOM (if needed) ---------- */
+    // model answers already hard-coded in HTML for quick access
+
+    // Accessibility: hide tool-content elements with class display none initially
+    $all('.tool-content').forEach(tc=>{
+      if(!tc.classList.contains('active') && tc.style.display === 'none') { /* fine */ }
+    });
+
+    // Small UX: ensure model answers collapsed on load
+    $all('.model-answer').forEach(m => m.style.display='none');
+  </script>
+</body>
+</html> 

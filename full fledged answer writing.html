@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScoreFull: The Ultimate Guide to Perfect Answers</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    <!-- Load Inter font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Apply Inter font */
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7; /* Increased line height for readability */
+        }
+        /* Style for active tab */
+        .tab-active {
+            background-color: #4f46e5; /* indigo-600 */
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .tab-active i {
+            stroke: white;
+        }
+        /* Hide content panels by default */
+        .tab-content {
+            display: none;
+        }
+        /* Show the active content panel */
+        .tab-content-active {
+            display: block;
+        }
+        /* Icon alignment in buttons */
+        .tab-button i {
+            margin-right: 8px;
+            width: 18px;
+            height: 18px;
+        }
+        .heading-icon {
+            margin-right: 12px;
+            width: 28px;
+            height: 28px;
+            stroke-width: 2.5;
+        }
+    </style>
+</head>
+<body class="bg-slate-100">
+
+    <div class="w-full max-w-7xl mx-auto p-4 md:p-8">
+        
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-indigo-700">ScoreFull: The Ultimate Guide</h1>
+            <p class="text-xl text-slate-600 mt-2">The Professional's Framework for Perfect Answer Writing</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <nav class="flex flex-wrap justify-center gap-3 md:gap-4 mb-8">
+            <button class="tab-button tab-active flex items-center py-3 px-5 font-semibold rounded-lg transition-all duration-200" data-tab="home">
+                <i data-feather="star"></i>
+                The 5-Step Formula
+            </button>
+            <button class="tab-button bg-white text-slate-700 hover:bg-slate-50 flex items-center py-3 px-5 font-semibold rounded-lg shadow-sm transition-all duration-200" data-tab="english">
+                <i data-feather="book-open"></i>
+                English
+            </button>
+            <button class="tab-button bg-white text-slate-700 hover:bg-slate-50 flex items-center py-3 px-5 font-semibold rounded-lg shadow-sm transition-all duration-200" data-tab="pol-sci">
+                <i data-feather="globe"></i>
+                Political Science
+            </button>
+            <button class="tab-button bg-white text-slate-700 hover:bg-slate-50 flex items-center py-3 px-5 font-semibold rounded-lg shadow-sm transition-all duration-200" data-tab="history">
+                <i data-feather="archive"></i>
+                History
+            </button>
+            <button class="tab-button bg-white text-slate-700 hover:bg-slate-50 flex items-center py-3 px-5 font-semibold rounded-lg shadow-sm transition-all duration-200" data-tab="ip">
+                <i data-feather="code"></i>
+                Informatics Practices
+            </button>
+            <button class="tab-button bg-white text-slate-700 hover:bg-slate-50 flex items-center py-3 px-5 font-semibold rounded-lg shadow-sm transition-all duration-200" data-tab="ped">
+                <i data-feather="activity"></i>
+                Physical Education
+            </button>
+            <button class="tab-button bg-white text-slate-700 hover:bg-slate-50 flex items-center py-3 px-5 font-semibold rounded-lg shadow-sm transition-all duration-200" data-tab="time">
+                <i data-feather="clock"></i>
+                Time & Presentation
+            </button>
+        </nav>
+
+        <!-- Tab Content Area -->
+        <main class="bg-white p-6 md:p-12 rounded-xl shadow-lg">
+
+            <!-- Home Content: The 5-Step Formula -->
+            <div id="home" class="tab-content tab-content-active">
+                <h2 class="text-3xl font-bold text-indigo-700 mb-8 flex items-center">
+                    <i data-feather="star" class="heading-icon text-indigo-700"></i>
+                    The 5-Step Formula for a Perfect Answer
+                </h2>
+                <p class="text-slate-700 text-lg mb-8">This formula is the universal framework for moving from a 'correct' answer to a 'full-marks' answer. It applies to all subjects and question types, ensuring your response is comprehensive, relevant, and structured for maximum impact.</p>
+                
+                <div class="space-y-6">
+                    <!-- Step 1 -->
+                    <div class="bg-slate-50 p-6 rounded-lg shadow-sm border border-slate-200">
+                        <span class="flex items-center w-auto mb-4">
+                            <span class="flex items-center justify-center w-10 h-10 bg-indigo-100 text-indigo-700 font-bold text-xl rounded-full mr-4">1</span>
+                            <h3 class="text-2xl font-semibold text-slate-800">Deconstruct the Question</h3>
+                        </span>
+                        <p class="text-slate-700 ml-14">This is the most critical phase. Before writing, you must become a detective.
+                        <br>• <strong>Identify Command Words:</strong> "List" or "Define" requires facts. "Discuss" or "Explain" requires a detailed breakdown. "Analyze" or "Evaluate" requires judgment and a balanced argument (pros/cons, strengths/weaknesses).
+                        <br>• <strong>Find the Scope:</strong> Are there constraints? (e.g., "...in the context of 19th-century India," "...with respect to the Cold War"). Going outside this scope wastes time and gains no marks.
+                        <br>• <strong>Identify All Parts:</strong> A single question often has two or three parts. (e.g., "Define federalism *and* explain three of its features.") You must answer *all* of them. Underline each part to create a mental checklist.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="bg-slate-50 p-6 rounded-lg shadow-sm border border-slate-200">
+                        <span class="flex items-center w-auto mb-4">
+                            <span class="flex items-center justify-center w-10 h-10 bg-indigo-100 text-indigo-700 font-bold text-xl rounded-full mr-4">2</span>
+                            <h3 class="text-2xl font-semibold text-slate-800">Plan Your Structure</h3>
+                        </span>
+                        <p class="text-slate-700 ml-14">A well-structured answer is a well-thinking answer. Use 30 seconds to create a mental outline. For any long-form question, this must be:
+                        <br>• <strong>Introduction:</strong> A 1-2 sentence definition of the core concept or a direct rephrasing of the question into a thesis statement. This frames your entire response.
+                        <br>• <strong>Body:</strong> A series of 3-5 logical points. Each point should have its own heading or be a separate paragraph. This ensures logical coherence and prevents you from rambling or mixing up ideas.
+                        <br>• <strong>Conclusion:</strong> A 1-2 sentence summary of your main points. It should reinforce your answer and leave a strong, confident impression on the examiner. This step is mandatory, not optional.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="bg-slate-50 p-6 rounded-lg shadow-sm border border-slate-200">
+                        <span class="flex items-center w-auto mb-4">
+                            <span class="flex items-center justify-center w-10 h-10 bg-indigo-100 text-indigo-700 font-bold text-xl rounded-full mr-4">3</span>
+                            <h3 class="text-2xl font-semibold text-slate-800">Draft the Core Content</h3>
+                        </span>
+                        <p class="text-slate-700 ml-14">This is the 'what' of your answer. Following your structure, articulate your points. Focus on:
+                        <br>• <strong>Clarity:</strong> Use simple, direct language. A complex idea explained simply is the mark of true understanding.
+                        <br>• <strong>Precision:</strong> Avoid vague words ("many things," "very big"). Be specific.
+                        <br>• <strong>Factual Accuracy:</strong> Ensure all dates, names, formulas, and definitions are 100% correct. This builds a foundation of credibility with the examiner. This is the "substance" of your answer, and it must be flawless.</p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="bg-slate-50 p-6 rounded-lg shadow-sm border border-slate-200">
+                        <span class="flex items-center w-auto mb-4">
+                            <span class="flex items-center justify-center w-10 h-10 bg-indigo-100 text-indigo-700 font-bold text-xl rounded-full mr-4">4</span>
+                            <h3 class="text-2xl font-semibold text-slate-800">Enrich and Elaborate (The "Value-Add")</h3>
+                        </span>
+                        <p class="text-slate-700 ml-14">This step separates a 4/6 from a 6/6. After drafting the core facts, you must add "value" to demonstrate mastery, not just memory.
+                        <br>• <strong>Subject-Specific Terminology:</strong> Weave in the academic keywords from your textbook (e.g., 'hegemony' in Pol. Sci., 'metaphor' in English, 'DataFrame' in IP).
+                        <br>• <strong>Evidence:</strong> Add examples, relevant data, short quotes (for humanities), or diagrams/flowcharts (for technical subjects).
+                        <br>• <strong>Synthesis:</strong> Show you can connect ideas. Link a historical event to its economic impact. Link a programming concept to its real-world use. This shows you are thinking, not just reciting.</p>
+                    </div>
+                    <!-- Step 5 -->
+                    <div class="bg-slate-50 p-6 rounded-lg shadow-sm border border-slate-200">
+                        <span class="flex items-center w-auto mb-4">
+                            <span class="flex items-center justify-center w-10 h-10 bg-indigo-100 text-indigo-700 font-bold text-xl rounded-full mr-4">5</span>
+                            <h3 class="text-2xl font-semibold text-slate-800">Review and Refine Presentation</h3>
+                        </span>
+                        <p class="text-slate-700 ml-14">In the final 60 seconds for that answer, do two things:
+                        <br>• <strong>Check Relevance:</strong> Look back at Step 1. Did you *actually* answer all parts of the question you identified? It's easy to drift off-topic.
+                        <br>• <strong>Check Presentation:</strong> An examiner grades hundreds of papers. A clean, easy-to-read answer has a positive psychological impact. Underline all your main headings (from Step 2) with a pencil and ruler. Ensure your handwriting is legible. This simple act of 'finishing' your answer makes it look professional and complete.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- English Content -->
+            <div id="english" class="tab-content space-y-8">
+                <h2 class="text-3xl font-bold text-indigo-700 mb-8 flex items-center">
+                    <i data-feather="book-open" class="heading-icon text-indigo-700"></i>
+                    Mastering English
+                </h2>
+                
+                <div>
+                    <h3 class="text-2xl font-semibold text-slate-800 mb-4">Subject-Specific Strategies</h3>
+                    <ul class="space-y-5 text-slate-700 text-lg">
+                        <li>
+                            <strong>1. Master the PEEL Analytical Framework (for Literature):</strong>
+                            <br>This is a high-level structure for writing analytical paragraphs.
+                            <br>• <strong>P (Point):</strong> Start with a clear, assertive topic sentence that states your main argument for that paragraph.
+                            <br>• <strong>E (Evidence):</strong> Substantiate your point with a specific, relevant quote or a detailed paraphrase from the text. This is your data.
+                            <br>• <strong>E (Explanation):</strong> This is the most critical part. Do not just restate the evidence. You must *explain* to the examiner *how* and *why* this piece of evidence proves your 'Point'. Connect it to the author's themes, literary devices, or character development.
+                            <br>• <strong>L (Link):</strong> Conclude the paragraph by linking your analysis back to the main question, showing how this specific point contributes to the overall answer.
+                        </li>
+                        <li>
+                            <strong>2. Format Adherence is Non-Negotiable (for Writing Skills):</strong>
+                            <br>In the Writing Skills section, the format (for a Letter, Notice, Report, etc.) is a core component of the marking scheme. It is the easiest and most reliable way to secure foundational marks. Memorize the layouts, spacing, salutations, and subscriptions perfectly. Any deviation signals a lack of preparation.
+                        </li>
+                         <li>
+                            <strong>3. Economy of Language & Word Limits:</strong>
+                            <br>Examiners value precision and conciseness. Exceeding the word limit is a negative, as it suggests poor planning and often results in a diluted, unfocused argument. Practice writing in "headlines"—conveying the maximum amount of information in the minimum number of words.
+                        </li>
+                        
+                        <!-- Pro-Tip Callout -->
+                        <div class="bg-blue-50 border-l-4 border-blue-500 p-5 rounded-r-lg shadow-sm">
+                            <h4 class="font-bold text-blue-800 flex items-center mb-2"><i data-feather="lightbulb" class="w-5 h-5 mr-2"></i>Pro-Tip</h4>
+                            <p class="text-blue-700">When using quotes, they should be short and "integrated" or "woven" directly into your own sentences (e.g., "The peddler's cynical view of the world as a 'rattrap' is broken by Edla's kindness..."). This is far more advanced than "dropping" a full-sentence quote.</p>
+                        </div>
+                        
+                        <!-- Common Pitfalls Callout -->
+                        <div class="bg-red-50 border-l-4 border-red-500 p-5 rounded-r-lg shadow-sm">
+                            <h4 class="font-bold text-red-800 flex items-center mb-2"><i data-feather="alert-triangle" class="w-5 h-5 mr-2"></i>Common Pitfalls</h4>
+                            <p class="text-red-700">Avoid simply summarizing the plot in literature answers; focus on *analysis*. For reading comprehension, do not "lift" (copy-paste) entire sentences from the passage; you must paraphrase in your own words to show understanding.</p>
+                        </div>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-semibold text-slate-800 mb-4">Sample Question & Answer (Detailed Analysis)</h3>
+                    <blockquote class="border-l-4 border-indigo-500 pl-6 py-3 bg-indigo-50 text-slate-800 italic mb-4">
+                        <strong>Q:</strong> How did the peddler's interaction with Edla Willmansson lead to his transformation in 'The Rattrap'?
+                    </blockquote>
+                    <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
+                        <p class="text-slate-800">
+                            <strong>Introduction (Thesis):</strong> The peddler's transformation from a cynical vagabond to a redeemed man is catalyzed not just by Edla's kindness, but by her radical decision to treat him with dignity *even after* his true identity was revealed.
+                            <br><br>
+                            <strong>(Point)</strong> The turning point occurs when Edla, despite knowing he is not a captain, insists he stay for Christmas. <strong>(Evidence)</strong> She states he deserves a day of peace, telling him, "wherever you turn... you will be welcomed back." <strong>(Explanation)</strong> This act of grace is a profound shock to the peddler. For the first time, he receives compassion that is not conditional on his status. This selfless act shatters his cynical worldview of the "world as a rattrap," as it is an act with no "bait" attached.
+                            <br><br>
+                            <strong>(Point 2 & Link)</strong> By treating him as "Captain," Edla awakens his dormant sense of self-worth. <strong>(Explanation)</strong> He feels a "power to clear himself" and wants to "be nice" in return. <strong>(Link)</strong> His final act—returning the stolen money and leaving the rattrap as a gift—is the evidence of his transformation. By "behaving as a real captain," he lives up to the trust Edla placed in him, thus escaping the "rattrap" of his own bitterness.
+                        </p>
+                        <hr class="my-6">
+                        <h4 class="text-lg font-semibold text-indigo-700 mb-2">Why This Scores Full Marks:</h4>
+                        <ul class="list-disc list-inside text-slate-700 space-y-2">
+                            <li><strong>Direct Thesis:</strong> The intro doesn't just state a fact; it presents a strong thesis that directly answers "how" (her dignity *after* the reveal).</li>
+                            <li><strong>Masterful Use of PEEL:</strong> The second paragraph is a perfect PEEL structure, linking the quote directly to the shattering of his "rattrap" worldview.</li>
+                            <li><strong>Thematic Linkage:</strong> It masterfully uses the central "rattrap" metaphor, showing his final act is his "escape."</li>
+                            <li><strong>Integrated Evidence:</strong> Key phrases from the text ("power to clear himself," "be nice") are woven seamlessly into the analysis.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Political Science Content -->
+            <div id="pol-sci" class="tab-content space-y-8">
+                <h2 class="text-3xl font-bold text-indigo-700 mb-8 flex items-center">
+                    <i data-feather="globe" class="heading-icon text-indigo-700"></i>
+                    Mastering Political Science
+                </h2>
+                
+                <div>
+                    <h3 class="text-2xl font-semibold text-slate-800 mb-4">Subject-Specific Strategies</h3>
+                    <ul class="space-y-5 text-slate-700 text-lg">
+                        <li>
+                            <strong>1. Structured Argumentation (The Mini-Essay):</strong>
+                            <br>For all long-form answers, you must adopt a 'mini-essay' structure: Introduction, Body, Conclusion. The body *must* be broken into points with clear, underlined headings (e.g., "1. End of Bipolarity," "2. Emergence of New States"). This is not just for neatness; it's for logic. It forces you to organize your argument and acts as a "signpost" for the examiner, making it easy to award marks for each distinct point.
+                        </li>
+                        <li>
+                            <strong>2. Precision in Terminology (The "Lexicon"):</strong>
+                            <br>Political Science is a discipline of specific terms. You must use them. Do not say "power"; say "hegemony," "superpower," or "unipolarity" if that is what you mean. Do not say "groups"; say "interest groups," "blocs," or "alliances." Using this precise lexicon demonstrates academic rigor and signals that you are fluent in the subject.
+                        </li>
+                         <li>
+                            <strong>3. The Theory-Application Synthesis:</strong>
+                            <br>Top-tier answers must bridge the gap between abstract theory and real-world application. It is not enough to define "liberalization." You must *apply* it by giving the example of the 1991 reforms in India. This synthesis—connecting the 'what' (theory) with the 'so what' (application)—is the hallmark of a high-scoring answer.
+                        </li>
+                        
+                        <!-- Pro-Tip Callout -->
+                        <div class="bg-blue-50 border-l-4 border-blue-500 p-5 rounded-r-lg shadow-sm">
+                            <h4 class="font-bold text-blue-800 flex items-center mb-2"><i data-feather="lightbulb" class="w-5 h-5 mr-2"></i>Pro-Tip</h4>
+                            <p class="text-blue-700">For 6-mark questions, aim for 6 distinct points with headings, plus an introduction and a conclusion. Your introduction should define the key term in the question. Your conclusion must be a 1-2 sentence summary of your main arguments, *never* new information.</p>
+                        </div>
+
+                        <!-- Common Pitfalls Callout -->
+                        <div class="bg-red-50 border-l-4 border-red-500 p-5 rounded-r-lg shadow-sm">
+                            <h4 class="font-bold text-red-800 flex items-center mb-2"><i data-feather="alert-triangle" class="w-5 h-5 mr-2"></i>Common Pitfalls</h4>
+                            <p class="text-red-700">Avoid giving your personal opinions (e.g., "I think this was a bad policy"). Instead, present a balanced analysis (e.g., "The policy had two main advantages... however, it was criticized for..."). Always remain an objective analyst.</p>
+                        </div>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-semibold text-slate-800 mb-4">Sample Question & Answer (Detailed Analysis)</h3>
+                    <blockquote class="border-l-4 border-indigo-500 pl-6 py-3 bg-indigo-50 text-slate-800 italic mb-4">
+                        <strong>Q:</strong> Analyze any six consequences of the disintegration of the Soviet Union.
+                    </blockquote>
+                    <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
+                        <p class="text-slate-800">
+                            <strong>Introduction:</strong> The disintegration of the Soviet Union in 1991 was a pivotal event that ended the Cold War and fundamentally altered the global political and economic landscape. Its consequences were immediate, profound, and multi-dimensional.
+                            <br><br>
+                            The six major consequences are as follows:
+                            <br><br>
+                            <strong>1. The End of the Cold War and Bipolarity:</strong> The ideological confrontation between the US and USSR, which had defined post-WWII geopolitics, ended. This dissolved the world's bipolar power structure.
+                            <br><strong>2. Emergence of a Unipolar World:</strong> With the fall of one superpower, the US was left as the sole global superpower, leading to an era of American dominance or "hegemony" in politics, economics, and culture.
+                            <br><strong>3. Formation of New Sovereign States:</strong> The 15 republics of the USSR (e.g., Ukraine, Kazakhstan, Baltic states) emerged as independent, sovereign nations, redrawing the map of Eurasia.
+                            <br><strong>4. Economic Transition via 'Shock Therapy':</strong> Most former Soviet republics transitioned from a socialist, state-controlled economy to a free-market capitalist system. This painful process, known as 'Shock Therapy', led to acute economic hardship and inequality.
+                            <br><strong>5. Dissolution of the Warsaw Pact:</strong> The Soviet-led military alliance, the Warsaw Pact, was dissolved, while its rival, the US-led NATO, began to expand eastward into former Soviet spheres of influence.
+                            <br><strong>6. Resurgence of Nationalism and Ethnic Conflict:</strong> The removal of centralized Soviet control allowed dormant ethnic and nationalist tensions to resurface, leading to several conflicts (e.g., in Chechnya, Yugoslavia).
+                            <br><br>
+                            <strong>Conclusion:</strong> In essence, the Soviet collapse redrew the world map, ended the bipolar Cold War order, established a new US-dominated international system, and unleashed new forces of capitalism and nationalism.
+                        </p>
+                        <hr class="my-6">
+                        <h4 class="text-lg font-semibold text-indigo-700 mb-2">Why This Scores Full Marks:</h4>
+                        <ul class="list-disc list-inside text-slate-700 space-y-2">
+                            <li><strong>Perfect Structure:</strong> The 'Intro-6 Points-Conclusion' framework is executed flawlessly. The examiner can clearly see and tick off six distinct points.</li>
+                            <li><strong>High-Level Vocabulary:</strong> It uses the exact, high-scoring keywords: "pivotal," "geopolitics," "bipolarity," "unipolar," "hegemony," "sovereign," and "Shock Therapy."</li>
+                            <li><strong>Multi-Dimensional Analysis:</strong> The points are not repetitive. They cover the political (Unipolar), military (Warsaw Pact), economic (Shock Therapy), and social (Nationalism) consequences.</li>
+                            <li><strong>Strong Framing:</strong> The introduction and conclusion are perfect mirror images. The intro *states* what will be discussed (profound consequences), and the conclusion *summarizes* what was discussed.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Content -->
+            <div id="history" class="tab-content space-y-8">
+                <h2 class="text-3xl font-bold text-indigo-700 mb-8 flex items-center">
+                    <i data-feather="archive" class="heading-icon text-indigo-700"></i>
+                    Mastering History
+                </h2>
+                
+                <div>
+                    <h3 class="text-2xl font-semibold text-slate-800 mb-4">Subject-Specific Strategies</h3>
+                    <ul class="space-y-5 text-slate-700 text-lg">
+                        <li>
+                            <strong>1. Chronological & Causal Integrity:</strong>
+                            <br>Historical narrative is built on sequence and causality (cause and effect). Your answer must follow a logical timeline. Structure your points as a "causal chain": Event A (the cause) led to Event B (the effect), which in turn caused Event C. Using headings like "Political Causes," "Economic Causes," and "Social Causes" is an excellent way to group your points thematically.
+                        </li>
+                        <li>
+                            <strong>2. Factual Accuracy & Specificity:</strong>
+                            <br>History is an evidence-based discipline. Specifics—dates (1857, 1919), names (Lord Dalhousie, Mahatma Gandhi), and places (Awadh, Harappa)—are the "data" that support your argument. Vague statements like "a long time ago" or "many people were mad" will score zero. Accuracy is the foundation of all historical writing.
+                        </li>
+                         <li>
+                            <strong>3. Source-Based Interpretation (The "Historian's Skill"):</strong>
+                            <br>These questions test your skill as a historian, which is interpretation, not just recall. Your answer must have two parts: 1) **Comprehension:** First, explain what the source *says* or shows. 2) **Contextualization:** Second, use your *own knowledge* to explain what the source *means*. Place it in its proper historical context. Why is this source significant? What does it tell us about the period?
+                        </li>
+
+                        <!-- Pro-Tip Callout -->
+                        <div class="bg-blue-50 border-l-4 border-blue-500 p-5 rounded-r-lg shadow-sm">
+                            <h4 class="font-bold text-blue-800 flex items-center mb-2"><i data-feather="lightbulb" class="w-5 h-5 mr-2"></i>Pro-Tip</h4>
+                            <p class="text-blue-700">Incorporate historiography (the study of how history is written) if possible. Mentioning different historians' viewpoints (e.g., "While British colonial historians viewed this as a 'mutiny,' Indian nationalist historians like V.D. Savarkar termed it the 'First War of Independence.'") shows a very high level of understanding.</p>
+                        </div>
+                        
+                        <!-- Common Pitfalls Callout -->
+                        <div class="bg-red-50 border-l-4 border-red-500 p-5 rounded-r-lg shadow-sm">
+                            <h4 class="font-bold text-red-800 flex items-center mb-2"><i data-feather="alert-triangle" class="w-5 h-5 mr-2"></i>Common Pitfalls</h4>
+                            <p class="text-red-700">Do not simply "narrate" or "tell the story." You must *answer the question*. If the question asks for the "causes" of an event, every sentence you write must be related to a cause. If it asks for "consequences," every sentence must be a consequence. Always link your points back to the command words.</p>
+                        </div>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-semibold text-slate-800 mb-4">Sample Question & Answer (Detailed Analysis)</h3>
+                    <blockquote class="border-l-4 border-indigo-500 pl-6 py-3 bg-indigo-50 text-slate-800 italic mb-4">
+                        <strong>Q:</strong> "The Revolt of 1857 was not a sudden event." Explain the economic causes of the revolt.
+                    </blockquote>
+                    <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
+                        <p class="text-slate-800">
+                            <strong>Introduction:</strong> The Revolt of 1857 was the culmination of a century of British policies that had systematically undermined the Indian economy. The economic grievances, which had built up over decades, were a primary driver of the uprising.
+                            <br><br>
+                            The main economic causes are as follows:
+                            <br><br>
+                            <strong>1. Ruinous Land Revenue Policies:</strong> Systems like the 'Permanent Settlement' in Bengal and the 'Ryotwari System' fixed impossibly high revenue demands, often in cash. This forced farmers into a cycle of debt with moneylenders, leading to the large-scale loss of ancestral lands and widespread rural impoverishment.
+                            <br><br>
+                            <strong>2. De-industrialization and Urban Unemployment:</strong> The British policy of flooding Indian markets with cheap, machine-made goods from Britain (especially textiles) destroyed traditional Indian handicraft industries. This led to mass unemployment among artisans and weavers, who had no alternative livelihood.
+                            <br><br>
+                            <strong>3. Annexation Policies and Dispossession:</strong> Policies like the 'Doctrine of Lapse' and the annexation of states like Awadh (1856) had direct economic consequences. The aristocrats and landlords in these states lost their estates and pensions, and the disbanding of native armies rendered thousands of soldiers unemployed.
+                            <br><br>
+                            <strong>4. The "Drain of Wealth":</strong> The British systematically transferred India's wealth to Britain in the form of salaries, pensions for officials, and profits for British companies, leaving India impoverished and without capital for its own development.
+                            <br><br>
+                            <strong>Conclusion:</strong> This combination of rural impoverishment, urban unemployment, aristocratic dispossession, and a systemic drain of wealth created a deep-seated economic resentment across multiple sections of society, which ultimately exploded in the 1857 Revolt.
+                        </p>
+                        <hr class="my-6">
+                        <h4 class="text-lg font-semibold text-indigo-700 mb-2">Why This Scores Full Marks:</h4>
+                        <ul class="list-disc list-inside text-slate-700 space-y-2">
+                            <li><strong>Strong Thesis:</strong> The introduction perfectly frames the answer, agreeing with the premise ("not a sudden event") and stating its focus (economic causes).</li>
+                            <li><strong>Thematic Grouping:</strong> The answer is professionally structured by themes: Rural (Land), Urban (Industry), and Political-Economic (Annexation). This is far superior to a random list.</li>
+                            <li><strong>Specific Evidence:</strong> It uses precise terms: 'Permanent Settlement,' 'Ryotwari System,' 'Doctrine of Lapse,' and 'Drain of Wealth.' These are the keywords the examiner is looking for.</li>
+                            <li><strong>Causal Links:</strong> Each point clearly explains the *effect* of the policy (e.g., high revenue -> borrowing -> loss of land).</li>
+                            <li><strong>Holistic Conclusion:</strong> The conclusion summarizes the *combined effect* of these causes on different social groups ("rural," "urban," "aristocratic").</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Informatics Practices Content -->
+            <div id="ip" class="tab-content space-y-8">
+                <h2 class="text-3xl font-bold text-indigo-700 mb-8 flex items-center">
+                    <i data-feather="code" class="heading-icon text-indigo-700"></i>
+                    Mastering Informatics Practices (IP)
+                </h2>
+                
+                <div>
+                    <h3 class="text-2xl font-semibold text-slate-800 mb-4">Subject-Specific Strategies</h3>
+                    <ul class="space-y-5 text-slate-700 text-lg">
+                        <li>
+                            <strong>1. Syntactical Perfection (SQL & Python):</strong>
+                            <br>Code and queries are not like essays; there is no room for interpretation. A missing comma, a misspelled keyword (`SELECT` vs. `SELCT`), or incorrect indentation (in Python) will result in a failed query or script. There is no partial credit for "almost correct" syntax. You must be 100% precise.
+                        </li>
+                        <li>
+                            <strong>2. Logical Planning Before Coding:</strong>
+                            <br>Before writing a single line of SQL or Python, mentally plan the logic: 1) What is my goal? (e.g., average salary per dept). 2) What data do I need? (`FROM...` or `DataFrame[...]`). 3) Do I need to filter? (`WHERE...` or `df[df['col'] > x]`). 4) Do I need to aggregate by category? (`GROUP BY...` or `.groupby()`). 5) Do I need to sort? (`ORDER BY...` or `.sort_values()`).
+                        </li>
+                         <li>
+                            <strong>3. Systematic Output Tracing:</strong>
+                            <br>For "Find the output" questions, *do not* try to compute the answer in your head. Create a 'trace table' in your rough work. Go line by line, writing down the value of each variable, the state of the DataFrame, or the intermediate table after each SQL clause. This methodical process is slow, but it guarantees accuracy.
+                        </li>
+
+                        <!-- Pro-Tip Callout -->
+                        <div class="bg-blue-50 border-l-4 border-blue-500 p-5 rounded-r-lg shadow-sm">
+                            <h4 class="font-bold text-blue-800 flex items-center mb-2"><i data-feather="lightbulb" class="w-5 h-5 mr-2"></i>Pro-Tip</h4>
+                            <p class="text-blue-700">For SQL queries, always write keywords in uppercase (`SELECT`, `FROM`, `GROUP BY`) and table/column names as given. This is a standard convention and makes your query much easier for the examiner to read and grade.</p>
+                        </div>
+
+                        <!-- Common Pitfalls Callout -->
+                        <div class="bg-red-50 border-l-4 border-red-500 p-5 rounded-r-lg shadow-sm">
+                            <h4 class="font-bold text-red-800 flex items-center mb-2"><i data-feather="alert-triangle" class="w-5 h-5 mr-2"></i>Common Pitfalls</h4>
+                            <p class="text-red-700">The most common errors are: forgetting quotes for string values in SQL (`WHERE Dept = 'Sales'`), syntax errors in `GROUP BY` (forgetting it when using `AVG()`, `COUNT()`, etc.), and incorrect indentation in Python `if` or `for` loops.</p>
+                        </div>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-semibold text-slate-800 mb-4">Sample Question & Answer (Detailed Analysis)</h3>
+                    <blockquote class="border-l-4 border-indigo-500 pl-6 py-3 bg-indigo-50 text-slate-800 italic mb-4">
+                        <strong>Q:</strong> A Pandas DataFrame `df` stores data about students (RollNo, Name, Marks). Write the Python code to display the names of students who scored above 90 and also the average mark of all students.
+                    </blockquote>
+                    <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
+<pre class="bg-slate-900 text-white p-4 rounded-md overflow-x-auto">
+<code class="language-python">
+import pandas as pd
+
+# (Assume 'df' is already created and populated)
+
+# 1. Display names of students who scored above 90
+print("Students with marks above 90:")
+toppers = df[df['Marks'] > 90]
+print(toppers['Name'])
+
+# 2. Display the average mark of all students
+print("\nAverage mark of all students:")
+average_marks = df['Marks'].mean()
+print(average_marks)
+</code>
+</pre>
+                        <hr class="my-6">
+                        <h4 class="text-lg font-semibold text-indigo-700 mb-2">Why This Scores Full Marks:</h4>
+                        <ul class="list-disc list-inside text-slate-700 space-y-2">
+                            <li><strong>Addresses Both Parts:</strong> The code is clearly divided into two sections, one for each part of the question.</li>
+                            <li><strong>Correct Boolean Indexing:</strong> It uses the correct and most efficient Pandas syntax `df[df['Marks'] > 90]` to filter the DataFrame. This is known as boolean indexing.</li>
+                            <li><strong>Correct Column Selection:</strong> After filtering, it correctly selects *only* the 'Name' column (`toppers['Name']`) as requested by the question ("display the names").</li>
+                            <li><strong>Correct Aggregate Function:</strong> It uses the correct Pandas function `.mean()` on the 'Marks' series (`df['Marks']`) to calculate the average.</li>
+                            <li><strong>Clarity:</strong> The use of `print` statements and clear variable names (`toppers`, `average_marks`) makes the code and its output easy to understand.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Physical Education Content -->
+            <div id="ped" class="tab-content space-y-8">
+                <h2 class="text-3xl font-bold text-indigo-700 mb-8 flex items-center">
+                    <i data-feather="activity" class="heading-icon text-indigo-700"></i>
+                    Mastering Physical Education (PED)
+                </h2>
+                
+                <div>
+                    <h3 class="text-2xl font-semibold text-slate-800 mb-4">Subject-Specific Strategies</h3>
+                    <ul class="space-y-5 text-slate-700 text-lg">
+                        <li>
+                            <strong>1. Visual Communication (Diagrams & Flowcharts):</strong>
+                            <br>PED is a visual and practical subject. A neat, clearly labeled diagram (of a fixture, a field, an asana, or a physiological process) communicates understanding far more effectively than text alone.  Examiners are specifically looking for diagrams; they carry significant weight. For processes (like training cycles), a flowchart is a superior way to show logical steps.
+                        </li>
+                        <li>
+                            <strong>2. The Fixture Calculation Protocol:</strong>
+                            <br>Drawing the fixture is only half the task. You *must* first show the complete mathematical calculation protocol:
+                            <br>1. Total Teams (N), 2. Next Power of 2, 3. Total Rounds, 4. Total Byes (Power of 2 - N), 5. Teams in Upper/Lower Half (N+1)/2 & (N-1)/2, 6. Byes in Upper/Lower Half.
+                            <br>This proves your fixture is not guesswork but derived from the correct procedure.
+                        </li>
+                         <li>
+                            <strong>3. Systematic Headings & Sub-headings:</strong>
+                            <br>Use a hierarchical structure for all theory answers. For "Benefits of Yoga," your answer should have 5 clear, underlined headings (e.g., "1. Improves Flexibility," "2. Reduces Stress," etc.). Under each heading, write 2-3 sentences of explanation. This is scannable, logical, and easy for the examiner to grade.
+                        </li>
+                        
+                        <!-- Pro-Tip Callout -->
+                        <div class="bg-blue-50 border-l-4 border-blue-500 p-5 rounded-r-lg shadow-sm">
+                            <h4 class="font-bold text-blue-800 flex items-center mb-2"><i data-feather="lightbulb" class="w-5 h-5 mr-2"></i>Pro-Tip</h4>
+                            <p class="text-blue-700">When drawing diagrams (like asanas or field markings), use a pencil and ruler. Neatness counts. Label all parts of the diagram clearly. For fixtures, write "BYE" clearly next to the team number receiving it.</p>
+                        </div>
+
+                        <!-- Common Pitfalls Callout -->
+                        <div class="bg-red-50 border-l-4 border-red-500 p-5 rounded-r-lg shadow-sm">
+                            <h4 class="font-bold text-red-800 flex items-center mb-2"><i data-feather="alert-triangle" class="w-5 h-5 mr-2"></i>Common Pitfalls</h4>
+                            <p class="text-red-700">Forgetting to show the "Calculations" before drawing a fixture. This is a guaranteed loss of marks. Another pitfall is using vague terms ("it makes you healthy") instead of scientific terms ("it improves cardiovascular efficiency").</p>
+                        </div>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-semibold text-slate-800 mb-4">Sample Question & Answer (Detailed Analysis)</h3>
+                    <blockquote class="border-l-4 border-indigo-500 pl-6 py-3 bg-indigo-50 text-slate-800 italic mb-4">
+                        <strong>Q:</strong> Draw a knockout fixture for 11 teams, clearly showing all calculations.
+                    </blockquote>
+                    <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
+                        <p class="text-slate-800">
+                            <strong>1. Calculations (Mandatory):</strong>
+                            <br>
+                            • Total Teams (N) = 11
+                            <br>• Next Highest Power of 2 = 16
+                            <br>• Total Rounds = 4 (since 2^4 = 16)
+                            <br>• Total Byes = (Next Power of 2) - N = 16 - 11 = 5 Byes
+                            <br>• Teams in Upper Half (UH) = (N+1)/2 = (11+1)/2 = 6 teams
+                            <br>• Teams in Lower Half (LH) = (N-1)/2 = (11-1)/2 = 5 teams
+                            <br>• Byes in Upper Half (UH Byes) = (Total Byes - 1)/2 = (5-1)/2 = 2 Byes
+                            <br>• Byes in Lower Half (LH Byes) = (Total Byes + 1)/2 = (5+1)/2 = 3 Byes
+                            <br><br>
+                            <strong>2. Fixture Diagram:</strong>
+                        </p>
+<pre class="bg-slate-900 text-white p-4 rounded-md overflow-x-auto text-sm leading-relaxed">
+<code class="language-text">
+ROUND 1       ROUND 2       ROUND 3 (Semi)   ROUND 4 (Final)
+-------       -------       --------------   ---------------
+1 (BYE) ------|
+(UPPER HALF)  |----(W-A)-----|
+2 -----------(A)            |
+                            |----(W-C)-----|
+3 -----------(B)            |                 |
+              |----(W-B)-----|                 |
+4 (BYE) ------|                                  |
+                                                 |----(WINNER)
+5 -----------(C)                                  |
+              |----(W-C)-----|                 |
+6 -----------(D)            |                 |
+(LOWER HALF)                |----(W-D)-----|
+7 (BYE) ------|                 |
+              |----(W-D)-----|
+8 -----------(E)            |
+                            |----(W-E)-----|
+9 (BYE) ------|                 |
+              |----(W-E)-----|
+10 (BYE) -----|
+              |----(W-F)-----|
+11 ----------(F)
+
+(Note: A hand-drawn diagram would show Bye 1 to Team 11, Bye 2 to Team 1, 
+Bye 3 to Team 7, Bye 4 to Team 6, Bye 5 to Team 10, following 
+the standard bye-placement procedure.)
+</code>
+</pre>
+                        <hr class="my-6">
+                        <h4 class="text-lg font-semibold text-indigo-700 mb-2">Why This Scores Full Marks:</h4>
+                        <ul class="list-disc list-inside text-slate-700 space-y-2">
+                            <li><strong>Procedural Transparency:</strong> The answer *leads* with the complete calculation protocol. This is mandatory and perfectly executed. It shows the *logic* behind the fixture.</li>
+                            <li><strong>Correct Formulas:</strong> All formulas (for N, Byes, Halves, Byes in Halves) are stated and applied correctly.</li>
+                            <li><strong>Structural Accuracy:</strong> The text-based diagram correctly shows 4 rounds, the division of halves, and the fact that teams with Byes do not play in Round 1.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Time Management Content -->
+            <div id="time" class="tab-content space-y-8">
+                <h2 class="text-3xl font-bold text-indigo-700 mb-8 flex items-center">
+                    <i data-feather="clock" class="heading-icon text-indigo-700"></i>
+                    Time & Presentation Mastery
+                </h2>
+                <p class="text-slate-700 text-lg mb-8">Scoring full marks isn't just about what you write; it's about *how* you write it and managing your time to complete the paper. These professional strategies cover both.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Time Management Strategies -->
+                    <div class="bg-slate-50 p-6 rounded-lg shadow-sm border border-slate-200">
+                        <h3 class="text-2xl font-semibold text-slate-800 mb-4">Exam Time Management Formula</h3>
+                        <ul class="space-y-4 text-slate-700">
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-indigo-100 text-indigo-700 font-bold rounded-full mr-4 mt-1">1</div>
+                                <div>
+                                    <h4 class="font-semibold">Master the 15-Minute Reading Time</h4>
+                                    <p>Do not just read. *Strategize*. Identify the "must-do" questions, the "choice" questions, and the "difficult" ones. Create a mental map of the entire paper and allocate time slots.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-indigo-100 text-indigo-700 font-bold rounded-full mr-4 mt-1">2</div>
+                                <div>
+                                    <h4 class="font-semibold">Apply the "Time-per-Mark" Rule</h4>
+                                    <p>Calculate your minutes-per-mark. (e.g., 180 minutes for an 80-mark paper = 2.25 mins/mark). This means a 5-mark question gets ~11 minutes. Be disciplined and stick to it.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-indigo-100 text-indigo-700 font-bold rounded-full mr-4 mt-1">3</div>
+                                <div>
+                                    <h4 class="font-semibold">Secure a 10-Minute Revision Buffer</h4>
+                                    <p>Your goal is to finish 10 minutes *before* the bell. This buffer is for checking totals, re-reading MCQs, and underlining keywords. This is non-negotiable for a perfect paper.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-indigo-100 text-indigo-700 font-bold rounded-full mr-4 mt-1">4</div>
+                                <div>
+                                    <h4 class="font-semibold">Don't Get Stuck</h4>
+                                    <p>If a question is taking too long, leave space, mark it, and move on. It is better to get 80% on all questions than 100% on a few and 0% on the rest. Secure partial credit everywhere.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Presentation Strategies -->
+                    <div class="bg-slate-50 p-6 rounded-lg shadow-sm border border-slate-200">
+                        <h3 class="text-2xl font-semibold text-slate-800 mb-4">Professional Presentation Strategies</h3>
+                        <ul class="space-y-4 text-slate-700">
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-blue-100 text-blue-700 font-bold rounded-full mr-4 mt-1">1</div>
+                                <div>
+                                    <h4 class="font-semibold">Headings and Sub-headings are Key</h4>
+                                    <p>Use clear, underlined headings for every major point. This creates a "skimmable" structure that examiners love. It visually proves you have answered all parts of the question.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-blue-100 text-blue-700 font-bold rounded-full mr-4 mt-1">2</div>
+                                <div>
+                                    <h4 class="font-semibold">Strategic Underlining</h4>
+                                    <p>During your 10-minute revision, take a pencil and underline the *single most important keyword* in each of your points. This draws the examiner's eye directly to your correct facts.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-blue-100 text-blue-700 font-bold rounded-full mr-4 mt-1">3</div>
+                                <div>
+                                    <h4 class="font-semibold">Use Visuals: Diagrams and Flowcharts</h4>
+                                    <p>Even in humanities, a simple flowchart (e.g., Causes -> Event -> Consequences) or a diagram can make your answer stand out. In technical subjects (PED, IP), they are mandatory for full marks.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-blue-100 text-blue-700 font-bold rounded-full mr-4 mt-1">4</div>
+                                <div>
+                                    <h4 class="font-semibold">Legibility and Spacing</h4>
+                                    <p>Write legibly. Leave a blank line between paragraphs and 2-3 blank lines between answers. A clean, un-cramped paper has a positive psychological effect on the person grading it.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center mt-12 text-slate-600">
+            <p>&copy; 2025 ScoreFull Ultimate Guide. Created by Gemini to help you ace your exams.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Call Feather Icons
+        feather.replace();
+
+        // JavaScript for Tab Functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-button');
+            const contents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetTab = tab.getAttribute('data-tab');
+
+                    // Update tab buttons
+                    tabs.forEach(t => {
+                        t.classList.remove('tab-active');
+                        t.classList.add('bg-white', 'text-slate-700', 'hover:bg-slate-50', 'shadow-sm');
+                    });
+                    tab.classList.add('tab-active');
+                    tab.classList.remove('bg-white', 'text-slate-700', 'hover:bg-slate-50', 'shadow-sm');
+
+                    // Update content panels
+                    contents.forEach(content => {
+                        content.classList.remove('tab-content-active');
+                        if (content.id === targetTab) {
+                            content.classList.add('tab-content-active');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

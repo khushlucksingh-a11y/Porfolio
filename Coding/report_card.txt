@@ -1,0 +1,28 @@
+
+--- REPORT CARD ---
+Name: Khushluck Singh
+Roll No: 26117332
+English LNG & LIT.: 80.0
+FRENCH: 75.0
+MATHS BASIC: 78.0
+SCIENCE: 76.0
+SOCIAL SCIENC: 81.0
+IT: 89.0
+Total Marks: 479.0 / 600
+Percentage: 79.83%
+Grade: B+
+-------------------------
+
+--- REPORT CARD ---
+Name: Khushluck Singh
+Roll No: 26117332
+English LNG & LIT: 80.0
+FRENCH: 75.0
+MATHS BASIC: 78.0
+SCIENCE: 76.0
+SOCIAL SCIENCE: 81.0
+IT: 89.0
+Total Marks: 479.0 / 600
+Percentage: 79.83%
+Grade: B+
+-------------------------

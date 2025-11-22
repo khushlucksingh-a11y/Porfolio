@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Answer Writing Mastery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet" />
+  <style>
+    #toTopBtn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 1000;
+  width: 55px;
+  height: 55px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 50%, #22c55e 100%);
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px) scale(0.8);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+#toTopBtn.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+#toTopBtn:hover {
+  background: linear-gradient(135deg, #06b6d4 0%, #7c3aed 50%, #22c55e 100%);
+  box-shadow: 0 6px 25px rgba(124, 58, 237, 0.4);
+  transform: translateY(-3px) scale(1.05);
+}
+
+#toTopBtn:active {
+  transform: translateY(-1px) scale(0.98);
+  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+}
+
+/* Pulse animation when button appears */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+  }
+  50% {
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.5), 0 0 0 10px rgba(124, 58, 237, 0.1);
+  }
+  100% {
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+  }
+}
+
+#toTopBtn.show {
+  animation: pulse 2s ease-in-out;
+}
+
+/* Progress indicator around the button */
+#toTopBtn::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: rgba(255, 255, 255, 0.3);
+  transition: transform 0.3s ease;
+}
+
+#toTopBtn:hover::before {
+  transform: rotate(180deg);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  #toTopBtn {
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+  }
+}
+
+    .links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 110px; /* Reduced from 170px */
+  text-align: center;
+  padding: 10px 16px; /* Reduced from 14px 24px */
+  margin: 0 3px; /* Reduced from 0 5px */
+  border-radius: 12px; /* Reduced from 16px */
+  border: 1.5px solid rgba(124,58,237,.22);
+  background: #0d1533;
+  color: #fff;
+  font-weight: 600; /* Reduced from 700 */
+  font-size: 0.9em; /* Reduced from 1.05em */
+  text-decoration: none;
+  box-shadow: 0 2px 8px 0 rgba(124,58,237,0.06);
+  transition:
+    color .2s, 
+    background .2s,
+    border-color .2s, 
+    box-shadow .2s,
+    transform .2s;
+}
+.links a.active, .links a:focus {
+  background: linear-gradient(120deg,#7c3aed 10%,#06b6d4 70%,#22c55e);
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 18px 0 rgba(124,58,237,0.18);
+  outline: none;
+  transform: translateY(-1px);
+}
+.links a:not(.active):hover {
+  border-color: #06b6d4;
+  color: #a5f3fc;
+  transform: translateY(-1px);
+}
+    :root{
+      --bg:#0f172a; --panel:#0b1228; --text:#e5e7eb;
+      --brand:#7c3aed; --brand-2:#06b6d4; --accent:#22c55e; --danger:#ef4444;
+      --radius:14px; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:Inter,system-ui; color:var(--text);
+      background:radial-gradient(1200px 600px at 10% -10%, rgba(124,58,237,.22), transparent 60%),
+                 radial-gradient(800px 400px at 90% 10%, rgba(6,182,212,.18), transparent 60%),
+                 linear-gradient(180deg,#0b1024,#0f172a);
+      background-attachment:fixed; scroll-behavior:smooth;
+    }
+    .wrap{max-width:1200px;margin:0 auto;padding:24px}
+    header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(140%) blur(10px);
+      background:linear-gradient(180deg,rgba(11,16,36,.75),rgba(11,16,36,.35));
+      border-bottom:1px solid rgba(124,58,237,.18);}
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:12px 20px} /* Reduced padding */
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800}
+    .logo{width:36px;height:36px;border-radius:10px;
+      background:conic-gradient(from 210deg,var(--brand),var(--brand-2),var(--accent),var(--brand))}
+    .links{display:flex;gap:8px;font-weight:600;flex-wrap:wrap} /* Reduced gap and added flex-wrap */
+    .cta{background:linear-gradient(135deg,var(--brand),var(--brand-2));padding:10px 16px;
+      border-radius:12px;font-weight:700;box-shadow:0 10px 20px rgba(124,58,237,.35)}
+    h1,h2,h3{font-family:Nunito,Inter,sans-serif}
+    .hero{padding:48px 24px;text-align:center}
+    .hero h1{font-size:clamp(2rem,3.5vw,3rem);margin-bottom:12px}
+    .gradient{background:linear-gradient(135deg,#fff,#c7d2fe 40%,#a5f3fc);
+      -webkit-background-clip:text;color:transparent}
+    .tab-buttons{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0} /* Reduced gap */
+    .tab-buttons button{border:none;padding:8px 14px;border-radius:10px; /* Reduced padding and border-radius */
+      background:#0d1533;color:var(--text);font-weight:600;cursor:pointer; /* Reduced font-weight */
+      transition:.2s;border:1px solid rgba(124,58,237,.3);font-size:0.9em} /* Added font-size */
+    .tab-buttons button:hover{border-color:var(--brand-2);transform:translateY(-1px)}
+    .tab-buttons button.active{background:linear-gradient(135deg,var(--brand),var(--brand-2))}
+    .content{display:none;background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.01));
+      border:1px solid rgba(124,58,237,.2);border-radius:var(--radius);padding:20px;
+      margin:20px 0;box-shadow:var(--shadow)}
+    .content.active{display:block;animation:fade .4s ease}
+    @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.015));
+      border:1px solid rgba(124,58,237,.22);border-radius:16px;padding:16px;margin:10px 0}
+    .example-box{background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.3);
+      border-radius:12px;padding:16px;margin:12px 0;font-size:0.9em}
+    .example-title{font-weight:700;color:var(--brand-2);margin-bottom:8px}
+    .command-word{background:var(--brand);color:white;padding:2px 6px;border-radius:6px;margin:2px}
+    .scope-box{border:2px solid var(--accent);padding:4px 8px;border-radius:6px;
+      background:rgba(34,197,94,.1);display:inline-block;margin:2px}
+    .sub-part{background:var(--danger);color:white;padding:2px 8px;border-radius:6px;
+      margin:2px;font-weight:600}
+    .key-term{background:var(--accent);color:white;padding:2px 6px;border-radius:4px;margin:2px;font-size:0.85em}
+    .structure-point{background:var(--brand-2);color:white;padding:4px 8px;border-radius:6px;margin:4px 0;display:inline-block}
+    .connector{background:rgba(124,58,237,.2);padding:2px 6px;border-radius:4px;font-style:italic}
+    .time-block{background:rgba(6,182,212,.1);border:1px solid var(--brand-2);padding:8px;border-radius:8px;margin:4px 0}
+    .quiz-option{background:#0d1533;padding:12px;border-radius:10px;margin:8px 0;cursor:pointer;
+      border:1px solid rgba(124,58,237,.25)} .quiz-option:hover{border-color:var(--brand-2)}
+    .quiz-option.correct{border-color:var(--accent);background:rgba(34,197,94,.15)}
+    .quiz-option.incorrect{border-color:var(--danger);background:rgba(239,68,68,.15)}
+    .checklist-item{margin:8px 0;display:flex;align-items:center;gap:10px}
+    .timer{text-align:center;padding:20px;border:1px solid rgba(124,58,237,.25);border-radius:var(--radius)}
+    .timer-display{font-size:2.5rem;font-family:monospace;margin:12px 0}
+    .btn-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+    .btn{border:1px solid rgba(124,58,237,.3);background:#0d1533;color:var(--text);
+      padding:10px 16px;border-radius:12px;font-weight:700;cursor:pointer}
+    .btn:hover{border-color:var(--brand-2)}
+    .good-example{border-left:4px solid var(--accent);padding-left:12px;background:rgba(34,197,94,.05)}
+    .bad-example{border-left:4px solid var(--danger);padding-left:12px;background:rgba(239,68,68,.05)}
+    .subject-section{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.02));
+      border:1px solid rgba(124,58,237,.25);border-radius:14px;padding:20px;margin:16px 0}
+    .question-box{background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.3);
+      border-radius:10px;padding:14px;margin:12px 0}
+    .answer-box{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.3);
+      border-radius:10px;padding:14px;margin:12px 0}
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .links a {
+        min-width: 90px;
+        padding: 8px 12px;
+        font-size: 0.8em;
+        margin: 0 2px;
+      }
+      .nav {
+        padding: 10px 16px;
+      }
+      .links {
+        gap: 4px;
+      }
+      .brand span {
+        font-size: 0.9em;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .links {
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+      .links a {
+        min-width: 120px;
+      }
+      .nav {
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav wrap">
+      <div class="brand"><div class="logo"></div><span>Answer Writing Mastery</span></div>
+      <nav class="links">
+        <a href="#five" data-tab="five">5-Step Formula</a>
+        <a href="#samples" data-tab="samples">Subject Samples</a>
+        <a href="#time" data-tab="time">Time Management</a>
+        <a href="#present" data-tab="present">Presentation</a>
+        <a href="#practice" data-tab="practice">Practice Timer</a>
+        <a href="#check" data-tab="check">Checklist</a>
+        <a href="#quiz" data-tab="quiz">Quick Quiz</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <h1><span class="gradient">Master Answer Writing</span></h1>
+      <p>Transform your study approach — write like a topper with structured steps, smart time use, and clear presentation.</p>
+    </section>
+    <div class="tab-buttons">
+      <button class="active" data-tab="five">5-Step Formula</button>
+      <button data-tab="samples">Subject Samples</button>
+      <button data-tab="time">Time Management</button>
+      <button data-tab="present">Presentation</button>
+      <button data-tab="practice">Practice Timer</button>
+      <button data-tab="check">Checklist</button>
+      <button data-tab="quiz">Quick Quiz</button>
+    </div>
+
+    <!-- Five Step -->
+    <section id="five" class="content active">
+      <h2>📝 Five-Step Formula</h2>
+      
+      <div class="card">
+        <h3>1. Question Analysis</h3>
+        <p>Circle command words, box scope, number sub-parts.</p>
+        
+        <div class="example-box">
+          <div class="example-title">🔵 Circle Command Words</div>
+          <p>Identify action words that tell you what to do:</p>
+          <div style="margin:8px 0">
+            <span class="command-word">Analyze</span>
+            <span class="command-word">Compare</span>
+            <span class="command-word">Discuss</span>
+            <span class="command-word">Evaluate</span>
+            <span class="command-word">Examine</span>
+            <span class="command-word">Justify</span>
+            <span class="command-word">Critically assess</span>
+          </div>
+          <p><strong>Example:</strong> "<span class="command-word">Analyze</span> the impact of climate change on agricultural productivity."</p>
+        </div>
+        <div class="example-box">
+          <div class="example-title">📦 Box Scope</div>
+          <p>Identify the boundaries and limits of your answer:</p>
+          <p><strong>Example:</strong> "Analyze the impact of climate change on <span class="scope-box">agricultural productivity in developing countries since 2000</span>."</p>
+          <ul style="margin:8px 0;padding-left:20px">
+            <li><strong>Topic:</strong> Climate change impact</li>
+            <li><strong>Area:</strong> Agricultural productivity</li>
+            <li><strong>Geographic:</strong> Developing countries</li>
+            <li><strong>Time frame:</strong> Since 2000</li>
+          </ul>
+        </div>
+        <div class="example-box">
+          <div class="example-title">🔢 Number Sub-parts</div>
+          <p>Break down multi-part questions:</p>
+          <p><strong>Example:</strong> "Discuss the causes of unemployment. <span class="sub-part">1</span> What are government measures to address it? <span class="sub-part">2</span> Evaluate their effectiveness. <span class="sub-part">3</span>"</p>
+          <div style="margin:8px 0">
+            <div><span class="sub-part">Part 1:</span> Causes of unemployment</div><br>
+            <div><span class="sub-part">Part 2:</span> Government measures</div><br>
+            <div><span class="sub-part">Part 3:</span> Evaluation of effectiveness</div><br>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card">
+        <h3>2. Content Recall</h3>
+        <p>List 3–5 key terms, connect to chapters, prioritize importance.</p>
+        
+        <div class="example-box">
+          <div class="example-title">🧠 Key Terms Brainstorm</div>
+          <p><strong>Question:</strong> "Discuss the impact of digital revolution on employment."</p>
+          <p><strong>Key Terms:</strong></p>
+          <div style="margin:8px 0">
+            <span class="key-term">Automation</span>
+            <span class="key-term">AI & Machine Learning</span>
+            <span class="key-term">Gig Economy</span>
+            <span class="key-term">Digital Skills Gap</span>
+            <span class="key-term">Job Displacement</span>
+          </div>
+          <p><strong>Chapter Connections:</strong></p>
+          <ul style="margin:8px 0;padding-left:20px">
+            <li>Technology & Society (Ch. 15)</li>
+            <li>Labor Economics (Ch. 8)</li>
+            <li>Economic Growth Models (Ch. 12)</li>
+          </ul>
+        </div>
+        <div class="example-box">
+          <div class="example-title">📊 Priority Matrix</div>
+          <p><strong>High Priority:</strong> Core concepts that directly answer the question</p>
+          <p><strong>Medium Priority:</strong> Supporting examples and case studies</p>
+          <p><strong>Low Priority:</strong> Background context (if time permits)</p>
+        </div>
+      </div>
+      <div class="card">
+  <h3>3. Structure Planning</h3>
+  <p>Intro–Body–Conclusion in 30s outline, using numbered points or sub-headings.</p>
+  <div class="example-box">
+    <div class="example-title">📋 30-Second Outline</div>
+    <p><strong>Question:</strong> "Your subject-specific question goes here."</p>
+    <div style="margin:12px 0">
+      
+      <div class="structure-point">I. Introduction</div>
+      <p style="margin:4px 0 8px 16px">
+        • Define/Explain the key terms from the question<br>
+        • Give brief context/background<br>
+        • State thesis/central argument
+      </p>
+      
+      <div class="structure-point">II. Main Point 1</div>
+      <p style="margin:4px 0 8px 16px">
+        • First dimension/argument<br>
+        • Supporting example/evidence<br>
+        • Link to question
+      </p>
+      
+      <div class="structure-point">III. Main Point 2</div>
+      <p style="margin:4px 0 8px 16px">
+        • Second dimension/argument<br>
+        • Supporting example/evidence<br>
+        • Link to question
+      </p>
+      
+      <div class="structure-point">IV. Main Point 3</div>
+      <p style="margin:4px 0 8px 16px">
+        • Third dimension/argument<br>
+        • Supporting example/evidence<br>
+        • Link to question
+      </p>
+      
+      <div class="structure-point">V. Challenges / Counterpoints</div>
+      <p style="margin:4px 0 8px 16px">
+        • Limitations, counter-arguments, or problems<br>
+        • Balanced discussion
+      </p>
+      
+      <div class="structure-point">VI. Conclusion</div>
+      <p style="margin:4px 0 8px 16px">
+        • Summarize key points<br>
+        • Reaffirm thesis<br>
+        • Forward-looking/final insight
+      </p>
+      
+    </div>
+  </div>
+</div>
+      </div>
+      <div class="card">
+        <h3>4. Writing Execution</h3>
+        <p>Use connectors, support with evidence, maintain flow.</p>
+        
+        <div class="example-box">
+          <div class="example-title">🔗 Effective Connectors</div>
+          <p><strong>Sequence:</strong> <span class="connector">Firstly</span>, <span class="connector">Subsequently</span>, <span class="connector">Finally</span></p>
+          <p><strong>Contrast:</strong> <span class="connector">However</span>, <span class="connector">Nevertheless</span>, <span class="connector">On the contrary</span></p>
+          <p><strong>Addition:</strong> <span class="connector">Furthermore</span>, <span class="connector">Moreover</span>, <span class="connector">Additionally</span></p>
+          <p><strong>Evidence:</strong> <span class="connector">For instance</span>, <span class="connector">According to</span>, <span class="connector">As demonstrated by</span></p>
+        </div>
+        <div class="example-box">
+          <div class="example-title">📚 Evidence Integration</div>
+          <div class="good-example">
+            <p><strong>✅ Good Example:</strong></p>
+            <p>"Renewable energy has proven economically viable. <span class="connector">For instance</span>, solar costs decreased by 82% between 2010-2019 (IRENA, 2020). <span class="connector">Furthermore</span>, the sector employed 11.5 million people globally, demonstrating its job creation potential."</p>
+          </div>
+          <div class="bad-example">
+            <p><strong>❌ Bad Example:</strong></p>
+            <p>"Renewable energy is good. Solar is cheap now. Many people work in this sector."</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>5. Review Process</h3>
+        <p>Check all parts addressed, underline keywords, ensure clarity.</p>
+        
+        <div class="example-box">
+          <div class="example-title">✅ Review Checklist</div>
+          <p><strong>Content Check:</strong></p>
+          <ul style="margin:8px 0;padding-left:20px">
+            <li>All sub-parts of question answered?</li>
+            <li>Command word requirements met?</li>
+            <li>Stayed within scope boundaries?</li>
+            <li>Sufficient examples provided?</li>
+          </ul>
+          
+          <p><strong>Structure Check:</strong></p>
+          <ul style="margin:8px 0;padding-left:20px">
+            <li>Clear introduction and conclusion?</li>
+            <li>Logical flow between paragraphs?</li>
+            <li>Logical flow between paragraphs?</li>
+            <li>Appropriate subheadings used?</li>
+          </ul>
+          
+          <p><strong>Presentation Check:</strong></p>
+          <ul style="margin:8px 0;padding-left:20px">
+            <li>Key terms underlined?</li>
+            <li>Proper margins maintained?</li>
+            <li>Legible handwriting?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subject Samples -->
+    <section id="samples" class="content">
+      <h2>📚 Class 11 Subject Samples</h2>
+      <p>Practice with real CBSE-style questions and model answers across core subjects.</p>
+
+      <!-- English -->
+      <div class="subject-section">
+        <h3>📖 English (Core)</h3>
+        
+        <div class="question-box">
+          <p><strong>Question:</strong> <span class="command-word">Analyze</span> the theme of <span class="scope-box">loneliness and nostalgia</span> in the poem "A Photograph" by Shirley Toulson. How does the poet use <span class="scope-box">imagery and tone</span> to convey her emotions? (120-150 words)</p>
+        </div>
+
+        <div class="answer-box">
+          <p><strong>Model Answer:</strong></p>
+          
+          <p><strong><u>Introduction</u></strong><br>
+          Shirley Toulson's "A Photograph" explores the profound themes of <u>loneliness</u> and <u>nostalgia</u> through the lens of memory and loss. The poem reflects on the passage of time and the inevitable changes it brings.</p>
+          
+          <p><strong><u>Imagery and Symbolism</u></strong><br>
+          The poet employs vivid <u>visual imagery</u> through the photograph, which becomes a symbol of frozen time. The "cardboard" shows her mother's childhood, creating a stark contrast between past happiness and present absence. <span class="connector">Furthermore</span>, the "sea holiday" imagery evokes carefree moments now lost forever.</p>
+          
+          <p><strong><u>Tone and Emotional Impact</u></strong><br>
+          The tone shifts from nostalgic warmth to melancholic acceptance. <span class="connector">Initially</span>, there's gentle affection in describing the mother's "sweet face." <span class="connector">However</span>, the final lines reveal deep <u>loneliness</u> - "Both wry with the laboured ease of loss."</p>
+          
+          <p><strong><u>Conclusion</u></strong><br>
+          Through careful imagery and evolving tone, Toulson masterfully captures how photographs preserve moments while simultaneously reminding us of their irretrievable nature, highlighting the universal human experience of loss and longing.</p>
+        </div>
+      </div>
+
+      <!-- History -->
+      <div class="subject-section">
+        <h3>🏛️ History</h3>
+        
+        <div class="question-box">
+          <p><strong>Question:</strong> <span class="command-word">Explain</span> the significance of <span class="scope-box">Mesopotamian city life</span> in the development of early urban civilization. <span class="sub-part">1</span> What were the main features of cities like Ur and Babylon? <span class="sub-part">2</span> How did these cities influence later civilizations? (120-150 words)</p>
+        </div>
+
+        <div class="answer-box">
+          <p><strong>Model Answer:</strong></p>
+          
+          <p><strong><u>Introduction</u></strong><br>
+          Mesopotamian cities like <u>Ur</u> and <u>Babylon</u> represent humanity's first experiment in urban living, establishing fundamental patterns of civilization that influenced subsequent societies across the ancient world.</p>
+          
+          <p><strong><u>Key Features of Mesopotamian Cities</u></strong><br>
+          These cities featured distinctive characteristics: massive <u>ziggurats</u> serving as religious centers, complex <u>irrigation systems</u> managing water resources, and specialized craft quarters. <span class="connector">For instance</span>, Babylon's Hanging Gardens and Ishtar Gate demonstrated advanced engineering and artistic capabilities.</p>
+          
+          <p><strong><u>Social and Economic Organization</u></strong><br>
+          Cities developed stratified societies with <u>priests</u>, <u>merchants</u>, <u>craftsmen</u>, and <u>farmers</u>. <span class="connector">Moreover</span>, they established the world's first <u>legal codes</u> like Hammurabi's Law, creating frameworks for urban governance.</p>
+          
+          <p><strong><u>Lasting Influence</u></strong><br>
+          Mesopotamian urban planning, legal concepts, and administrative systems influenced subsequent civilizations including Egypt, Indus Valley, and Classical Greece, establishing the foundation for modern urban development and governance structures.</p>
+        </div>
+      </div>
+
+      <!-- Political Science -->
+      <div class="subject-section">
+        <h3>🏛️ Political Science</h3>
+        
+        <div class="question-box">
+          <p><strong>Question:</strong> <span class="command-word">Discuss</span> the concept of <span class="scope-box">fundamental rights</span> as enshrined in the Indian Constitution. <span class="sub-part">1</span> Why are they essential for democracy? <span class="sub-part">2</span> How do they balance individual freedom with collective welfare? (120-150 words)</p>
+        </div>
+
+        <div class="answer-box">
+          <p><strong>Model Answer:</strong></p>
+          
+          <p><strong><u>Introduction</u></strong><br>
+          <u>Fundamental Rights</u> under Articles 12-35 of the Indian Constitution represent the cornerstone of democratic governance, ensuring individual dignity while promoting collective well-being through constitutional safeguards.</p>
+          
+          <p><strong><u>Essential for Democratic Framework</u></strong><br>
+          These rights are vital because they guarantee <u>freedom of expression</u>, <u>equality before law</u>, and <u>protection from arbitrary state action</u>. <span class="connector">For instance</span>, Article 19 ensures citizens can participate meaningfully in democratic processes through free speech and assembly.</p>
+          
+          <p><strong><u>Balancing Individual and Collective Interests</u></strong><br>
+          The Constitution achieves balance through <u>reasonable restrictions</u>. <span class="connector">While</span> Article 21 guarantees life and personal liberty, <span class="connector">simultaneously</span> public health and safety can justify limitations during emergencies.</p>
+          
+          <p><strong><u>Conclusion</u></strong><br>
+          Fundamental Rights create a framework where individual autonomy coexists with social responsibility, ensuring democratic values flourish while maintaining social cohesion and national unity.</p>
+        </div>
+      </div>
+
+      <!-- Physical Education -->
+      <div class="subject-section">
+        <h3>🏃‍♂️ Physical Education</h3>
+        
+        <div class="question-box">
+          <p><strong>Question:</strong> <span class="command-word">Explain</span> the role of <span class="scope-box">sports psychology</span> in enhancing athletic performance. <span class="sub-part">1</span> What are the key psychological factors? <span class="sub-part">2</span> How can athletes develop mental resilience? (120-150 words)</p>
+        </div>
+
+        <div class="answer-box">
+          <p><strong>Model Answer:</strong></p>
+          
+          <p><strong><u>Introduction</u></strong><br>
+          <u>Sports Psychology</u> is the scientific study of psychological factors affecting athletic performance, focusing on mental skills that enhance physical capabilities and competitive success.</p>
+          
+          <p><strong><u>Key Psychological Factors</u></strong><br>
+          Critical elements include <u>motivation</u>, <u>concentration</u>, <u>confidence</u>, and <u>anxiety management</u>. <span class="connector">For instance</span>, athletes with high <u>self-efficacy</u> demonstrate better performance under pressure. <span class="connector">Additionally</span>, proper <u>goal-setting</u> and <u>visualization techniques</u> improve focus and execution.</p>
+          
+          <p><strong><u>Developing Mental Resilience</u></strong><br>
+          Athletes can build resilience through <u>progressive muscle relaxation</u>, <u>positive self-talk</u>, and <u>mental imagery</u>. <span class="connector">Moreover</span>, techniques like <u>mindfulness meditation</u> help manage competition stress and maintain optimal arousal levels.</p>
+          
+          <p><strong><u>Conclusion</u></strong><br>
+          Sports psychology provides essential tools for maximizing athletic potential, demonstrating that mental preparation is equally important as physical training in achieving peak performance and competitive excellence.</p>
+        </div>
+      </div>
+
+      <!-- Informatics Practices -->
+      <div class="subject-section">
+        <h3>💻 Informatics Practices</h3>
+        
+        <div class="question-box">
+          <p><strong>Question:</strong> <span class="command-word">Explain</span> the concept of <span class="scope-box">database normalization</span> with reference to <span class="scope-box">First Normal Form (1NF)</span>. <span class="sub-part">1</span> Why is normalization important? <span class="sub-part">2</span> Provide an example of converting a table to 1NF. (120-150 words)</p>
+        </div>
+
+        <div class="answer-box">
+          <p><strong>Model Answer:</strong></p>
+          
+          <p><strong><u>Introduction</u></strong><br>
+          <u>Database Normalization</u> is the process of organizing data to reduce <u>redundancy</u> and improve <u>data integrity</u>. <u>First Normal Form (1NF)</u> represents the basic level of normalization in relational database design.</p>
+          
+          <p><strong><u>Importance of Normalization</u></strong><br>
+          Normalization eliminates <u>data redundancy</u>, prevents <u>update anomalies</u>, and ensures <u>data consistency</u>. <span class="connector">Furthermore</span>, it optimizes storage space and maintains referential integrity across database tables.</p>
+          
+          <p><strong><u>First Normal Form Requirements</u></strong><br>
+          For 1NF compliance: each column must contain <u>atomic values</u>, no repeating groups, and each row must be unique. <span class="connector">For example</span>, a table with "StudentID, Name, Subjects" where subjects contains "Math, Science" should be split into separate rows: "101, John, Math" and "101, John, Science."</p>
+          
+          <p><strong><u>Conclusion</u></strong><br>
+          1NF establishes the foundation for higher normalization forms, ensuring database efficiency and maintaining data quality essential for reliable information management systems.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Time -->
+    <section id="time" class="content">
+      <h2>⏰ Strategic Time Management</h2>
+      
+      <div class="card">
+        <h3>Initial Planning</h3>
+        <p>Spend 5–10 minutes reading the paper carefully.</p>
+        
+        <div class="example-box">
+          <div class="example-title">📖 Reading Strategy</div>
+          <div class="time-block">
+            <strong>Minutes 1-3:</strong> Read entire paper, identify easy/difficult questions
+          </div>
+          <div class="time-block">
+            <strong>Minutes 4-6:</strong> Choose questions based on strength and word limits
+          </div>
+          <div class="time-block">
+            <strong>Minutes 7-10:</strong> Sequence questions (easy → difficult), allocate time
+          </div>
+          <p><strong>Pro Tip:</strong> Mark questions as A (Confident), B (Moderate), C (Challenging)</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Time Allocation</h3>
+        <p>3-hour exam: 15m planning + 50m per essay + 15m review.</p>
+        
+        <div class="example-box">
+          <div class="example-title">⏱ Sample 3-Hour Breakdown</div>
+          <div class="time-block">
+            <strong>0-15 min:</strong> Paper reading & question selection
+          </div>
+          <div class="time-block">
+            <strong>15-65 min:</strong> Question 1 (50 minutes)
+            <br>• 5 min: Analysis & planning
+            <br>• 40 min: Writing
+            <br>• 5 min: Quick review
+          </div>
+          <div class="time-block">
+            <strong>65-115 min:</strong> Question 2 (50 minutes)
+          </div>
+          <div class="time-block">
+            <strong>115-165 min:</strong> Question 3 (50 minutes)
+          </div>
+          <div class="time-block">
+            <strong>165-180 min:</strong> Final review & corrections
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Priority Strategy</h3>
+        <p>Tackle easier questions first to build confidence.</p>
+        
+        <div class="example-box">
+          <div class="example-title">🎯 Question Sequencing</div>
+          <p><strong>Start with 'A' questions:</strong> Builds momentum and confidence</p>
+          <p><strong>Move to 'B' questions:</strong> Moderate difficulty when energy is good</p>
+          <p><strong>End with 'C' questions:</strong> Challenging ones when experience peaked</p>
+          <p><strong>Emergency Strategy:</strong> If running short, focus on introduction + conclusion for remaining questions</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Time Discipline</h3>
+        <p>Stick to limits; never exceed allocated time.</p>
+        
+        <div class="example-box">
+          <div class="example-title">⚡ Time Management Techniques</div>
+          <ul style="margin:8px 0;padding-left:20px">
+            <li><strong>Watch Method:</strong> Check time every 15 minutes</li>
+            <li><strong>Warning System:</strong> 5-minute alert before time ends</li>
+            <li><strong>Forced Stop:</strong> Leave incomplete rather than skip next question</li>
+            <li><strong>Buffer Time:</strong> Aim to finish 5 minutes early</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- Presentation -->
+    <section id="present" class="content">
+      <h2>✨ Presentation Excellence</h2>
+      
+      <div class="card">
+        <h3>Formatting Checklist</h3>
+        <div class="checklist-item"><input type="checkbox"> Leave gaps between sections</div>
+        <div class="checklist-item"><input type="checkbox"> Clear subheadings</div>
+        <div class="checklist-item"><input type="checkbox"> Number points</div>
+        <div class="checklist-item"><input type="checkbox"> Proper margins</div>
+        <div class="checklist-item"><input type="checkbox"> Underline key terms</div>
+        
+        <div class="example-box">
+          <div class="example-title">📄 Visual Layout Examples</div>
+          <div class="good-example">
+            <p><strong>✅ Good Presentation:</strong></p>
+            <p><strong><u>Introduction</u></strong></p>
+            <p>Climate change represents one of the most pressing challenges...</p>
+            <p style="margin-top:16px"><strong><u>1. Environmental Impacts</u></strong></p>
+            <p>Rising temperatures have led to...</p>
+            <p><strong>Key Terms:</strong> <u>Global warming</u>, <u>Carbon footprint</u></p>
+          </div>
+          
+          <div class="bad-example">
+            <p><strong>❌ Poor Presentation:</strong></p>
+            <p>Climate change is a big problem.It affects environment.Temperature rising.Carbon emissions increasing.No proper solutions.</p>
+          </div>
+        </div>
+        <div class="example-box">
+          <div class="example-title">🎨 Effective Highlighting</div>
+          <p><strong>Underline:</strong> Key concepts, technical terms, names</p>
+          <p><strong>Bold/Capital:</strong> Section headings, main arguments</p>
+          <p><strong>Numbering:</strong> Sequential points, multiple causes/effects</p>
+          <p><strong>Bullet Points:</strong> Lists, examples, characteristics</p>
+        </div>
+      </div>
+    </section>
+    <!-- Practice -->
+    <section id="practice" class="content">
+      <h2>⏱ Practice Timer</h2>
+      <div class="timer">
+        <div class="timer-display" id="display">00:00</div>
+        <div class="btn-row">
+          <button class="btn" id="start">Start</button>
+          <button class="btn" id="stop">Stop</button>
+          <button class="btn" id="reset">Reset</button>
+        </div>
+      </div>
+      
+      <div class="example-box" style="margin-top:20px">
+        <div class="example-title">🏃‍♂️ Practice Routine</div>
+        <p><strong>Week 1-2:</strong> Focus on individual steps (15 min each)</p>
+        <p><strong>Week 3-4:</strong> Practice complete answers (45-60 min)</p>
+        <p><strong>Week 5-6:</strong> Full paper simulation (3 hours)</p>
+        <p><strong>Final Week:</strong> Speed writing & review techniques</p>
+      </div>
+    </section>
+    <!-- Checklist -->
+    <section id="check" class="content">
+      <h2>📋 Writing Checklist</h2>
+      
+      <div class="card">
+        <h3>Pre-Writing</h3>
+        <ul>
+          <li>✅ Question fully analyzed (command words, scope, parts)</li>
+          <li>✅ Key terms brainstormed and prioritized</li>
+          <li>✅ Structure outline prepared (intro-body-conclusion)</li>
+          <li>✅ Time allocation decided</li>
+        </ul>
+        <h3>During Writing</h3>
+        <ul>
+          <li>✅ Following planned structure</li>
+          <li>✅ Using appropriate connectors</li>
+          <li>✅ Supporting arguments with evidence</li>
+          <li>✅ Maintaining legible handwriting</li>
+          <li>✅ Staying within time limits</li>
+        </ul>
+        <h3>Post-Writing</h3>
+        <ul>
+          <li>✅ All question parts addressed</li>
+          <li>✅ Key terms underlined</li>
+          <li>✅ Grammar and spelling checked</li>
+          <li>✅ Clear margins maintained</li>
+          <li>✅ Answer within word limit</li>
+        </ul>
+        
+        <div class="example-box">
+          <div class="example-title">🎯 Quality Indicators</div>
+          <p><strong>Excellent Answer:</strong> Clear structure, evidence-based, addresses all parts</p>
+          <p><strong>Good Answer:</strong> Most requirements met, minor gaps in evidence</p>
+          <p><strong>Average Answer:</strong> Basic structure, limited examples, some parts missed</p>
+          <p><strong>Poor Answer:</strong> No clear structure, lacks evidence, incomplete</p>
+        </div>
+      </div>
+    </section>
+    <!-- Quiz -->
+    <section id="quiz" class="content">
+      <h2>🎓 Quick Quiz</h2>
+      
+      <div style="margin-bottom:24px">
+        <p><strong>Question 1:</strong> How should you divide a 3-hour exam?</p>
+        <div class="quiz-option" data-correct="false">Start writing immediately without planning</div>
+        <div class="quiz-option" data-correct="true">15m planning + time per Q + 15m review</div>
+        <div class="quiz-option" data-correct="false">Equal time for all questions</div>
+      </div>
+      <div style="margin-bottom:24px">
+        <p><strong>Question 2:</strong> What should you do first when analyzing a question?</p>
+        <div class="quiz-option" data-correct="true">Circle command words and box the scope</div>
+        <div class="quiz-option" data-correct="false">Start writing the introduction</div>
+        <div class="quiz-option" data-correct="false">Count the total words required</div>
+      </div>
+      <div style="margin-bottom:24px">
+        <p><strong>Question 3:</strong> Which connector is best for providing examples?</p>
+        <div class="quiz-option" data-correct="false">However</div>
+        <div class="quiz-option" data-correct="true">For instance</div>
+        <div class="quiz-option" data-correct="false">Finally</div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap" style="text-align:center;margin:40px 0;opacity:.8">
+    <p><b>Answer Writing Mastery</b> — Study smart, score higher.</p>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="toTopBtn" title="Go to top">↑</button>
+
+  <script>
+    // Activate tab by id
+    function activateTab(id) {
+      // Remove active class from all elements
+      document.querySelectorAll('.tab-buttons button').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.links a').forEach(a => a.classList.remove('active'));
+      document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+      
+      // Add active class to the selected elements
+      const btn = document.querySelector(`.tab-buttons button[data-tab="${id}"]`);
+      if (btn) btn.classList.add('active');
+      
+      const link = document.querySelector(`.links a[data-tab="${id}"]`);
+      if (link) link.classList.add('active');
+      
+      const content = document.getElementById(id);
+      if (content) {
+        content.classList.add('active');
+        content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+    
+    // Tab buttons functionality
+    document.querySelectorAll('.tab-buttons button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tabId = btn.getAttribute('data-tab');
+        activateTab(tabId);
+      });
+    });
+    
+    // Navbar links functionality
+    document.querySelectorAll('.links a').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const tabId = link.getAttribute('data-tab');
+        activateTab(tabId);
+      });
+    });
+    
+    // Initialize with first tab active
+    document.addEventListener('DOMContentLoaded', function() {
+      activateTab('five');
+    });
+    
+    // Quiz functionality
+    document.querySelectorAll('.quiz-option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        // Find all options in the same question group
+        const questionDiv = opt.closest('div[style*="margin-bottom:24px"]') || opt.parentElement;
+        const options = questionDiv.querySelectorAll('.quiz-option');
+        
+        // Reset all options in this question
+        options.forEach(o => o.classList.remove('correct','incorrect'));
+        
+        // Mark the clicked option
+        if (opt.dataset.correct === "true") {
+          opt.classList.add('correct');
+        } else {
+          opt.classList.add('incorrect');
+          // Also highlight the correct answer
+          options.forEach(o => {
+            if (o.dataset.correct === "true") {
+              o.classList.add('correct');
+            }
+          });
+        }
+      });
+    });
+    
+    // Timer functionality
+    let sec = 0, timer;
+    const display = document.getElementById('display');
+    function update() {
+      let m = Math.floor(sec / 60), s = sec % 60;
+      display.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+    document.getElementById('start').onclick = () => { 
+      if (!timer) timer = setInterval(() => { sec++; update() }, 1000); 
+    };
+    document.getElementById('stop').onclick = () => { 
+      clearInterval(timer); timer = null; 
+    };
+    document.getElementById('reset').onclick = () => { 
+      sec = 0; update(); clearInterval(timer); timer = null; 
+    };
+    update();
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Enhanced Back to Top Button functionality
+    const toTopBtn = document.getElementById("toTopBtn");
+    let scrollTimeout;
+    
+    // Throttled scroll event handler for better performance
+    function throttledScrollHandler() {
+      if (scrollTimeout) return;
+      
+      scrollTimeout = setTimeout(() => {
+        const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+        
+        if (scrollTop > 300) {
+          toTopBtn.classList.add('show');
+        } else {
+          toTopBtn.classList.remove('show');
+        }
+        
+        scrollTimeout = null;
+      }, 16); // ~60fps
+    }
+    
+    // Add scroll event listener
+    window.addEventListener('scroll', throttledScrollHandler, { passive: true });
+    
+    // Click handler for back to top button
+    toTopBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      // Smooth scroll to top
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+      
+      // Add a little animation feedback
+      this.style.transform = 'translateY(-5px) scale(0.95)';
+      setTimeout(() => {
+        this.style.transform = '';
+      }, 150);
+    });
+    
+    // Keyboard accessibility
+    toTopBtn.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        this.click();
+      }
+    });
+    
+    // Initialize button state
+    window.addEventListener('load', () => {
+      throttledScrollHandler();
+    });
+  </script>
+</body>
+</html>

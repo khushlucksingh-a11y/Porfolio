@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Web Development Notes</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    #typing-text {
+  font-size: 1.2em;
+  position: relative;
+  display: inline-block;
+  margin-top: 10px;
+}
+
+#typing-text::after {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  margin-left: 6px;
+  animation: blink 1s infinite;
+  vertical-align: middle;
+}
+
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+
+    :root {
+      --primary-color: #0d9488;   /* Teal */
+      --secondary-color: #6366f1; /* Indigo */
+      --accent-color: #fbbf24;    /* Amber */
+      --light-bg: #ecfdf5;        /* Light mint background */
+      --card-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--light-bg);
+      color: #334155;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, var(--primary-color), #115e59);
+      color: white;
+      padding: 4rem 0;
+      text-align: center;
+    }
+
+    .section-card {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--card-shadow);
+      border: 1px solid #d1fae5;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .section-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .nav-pills .nav-link {
+      border-radius: 25px;
+      margin: 0 0.3rem;
+      padding: 0.75rem 1.5rem;
+      font-weight: 500;
+      color: #fff;
+      background-color: var(--secondary-color);
+      transition: all 0.3s ease;
+    }
+    .nav-pills .nav-link.active {
+      background-color: var(--accent-color);
+      color: #000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tip-box {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 1px solid var(--accent-color);
+      border-radius:12px;
+      padding:1.5rem;
+      margin:1rem 0;
+      position:relative;
+    }
+    .tip-box::before {
+      content: '💡 Tip';
+      position:absolute;
+      top:-12px;
+      left:16px;
+      background: var(--accent-color);
+      color:#000;
+      padding:4px 12px;
+      border-radius:6px;
+      font-size:0.75rem;
+      font-weight:600;
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .resource-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: var(--card-shadow);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .resource-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    .resource-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.5rem;
+      font-size: 1.5rem;
+      color: white;
+    }
+    .resource-html { background: #f97316; }
+    .resource-css { background: #3b82f6; }
+    .resource-js { background: #f59e0b; }
+
+    .download-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .download-btn {
+      background: var(--secondary-color);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+    .download-btn:hover {
+      background: var(--accent-color);
+      color: #000;
+    }
+
+    footer {
+      background: #1e293b;
+      color: white;
+      padding:1.5rem 0;
+      text-align:center;
+    }
+
+    @media (max-width:768px) {
+      .hero-section {
+        padding:2rem 0;
+      }
+      .nav-pills .nav-link {
+        margin-bottom:0.5rem;
+      }
+    }
+    #scrollTopBtn {
+  display: none; 
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 99;
+  background-color: var(--secondary-color);
+  color: white;
+  border: none;
+  outline: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+#scrollTopBtn:hover {
+  background-color: var(--accent-color);
+  color: #000;
+  transform: scale(1.1);
+}
+
+  </style>
+  <button id="scrollTopBtn" title="Scroll to top">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+</head>
+<body>
+  <!-- Hero -->
+  <section class="hero-section">
+    <h1 class="display-4">Web Development Notes</h1>
+    <p>Master HTML, CSS, JavaScript & More ✨</p>
+    <div id="typing-text"></div>
+  </section>
+
+  <div class="container my-5">
+    <!-- Navigation Tabs -->
+    <ul class="nav nav-pills justify-content-center mb-4" id="mainTabs">
+      <li class="nav-item">
+        <a class="nav-link active" data-bs-toggle="pill" href="#overview"><i class="fas fa-info-circle me-2"></i>Overview</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="pill" href="#resources"><i class="fas fa-book me-2"></i>Resources</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="pill" href="#download"><i class="fas fa-download me-2"></i>Download</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="pill" href="#tips"><i class="fas fa-lightbulb me-2"></i>Tips</a>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+      <!-- Overview -->
+      <div class="tab-pane fade show active" id="overview">
+        <div class="section-card fade-in">
+          <h2>Getting Started with Web Development</h2>
+          <ul>
+            <li>Understand the structure of HTML documents.</li>
+            <li>Learn CSS for styling and layout.</li>
+            <li>Use JavaScript to add interactivity.</li>
+            <li>Build responsive and accessible websites.</li>
+          </ul>
+          <div class="tip-box mt-3">
+            Start small—practice by creating simple pages before jumping into frameworks!
+          </div>
+        </div>
+      </div>
+
+      <!-- Resources -->
+      <div class="tab-pane fade" id="resources">
+        <div class="section-card fade-in">
+          <h2 class="text-center mb-4">Resources</h2>
+          <div class="resource-grid">
+            <a href="Note Taking Techniques.html" class="resource-card">
+              <div class="resource-icon resource-html"><i class="fas fa-sticky-note"></i></div>
+              <h5>Note Taking Techniques</h5>
+            </a>
+            <div class="resource-card">
+              <div class="resource-icon resource-css"><i class="fab fa-css3-alt"></i></div>
+              <h5>CSS Notes</h5>
+            </div>
+            <div class="resource-card">
+              <div class="resource-icon resource-js"><i class="fab fa-js"></i></div>
+              <h5>JavaScript Notes</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Download -->
+      <div class="tab-pane fade" id="download">
+        <div class="section-card fade-in text-center">
+          <h2 class="mb-4">Download Notes & Templates</h2>
+          <div class="download-buttons">
+            <a href="CSS_Complete_Notes.pdf" class="download-btn">
+              <i class="fas fa-download me-1"></i> Download CSS Notes
+            </a>
+            <a href="JS_Chapterwise_Notes.pdf" class="download-btn">
+              <i class="fas fa-download me-1"></i> Download JavaScript Notes
+            </a>
+            <a href="comparison-chart-template.txt" class="download-btn">
+              <i class="fas fa-download me-1"></i> Comparison Chart (History)
+            </a>
+            <a href="timeline-template.txt" class="download-btn">
+              <i class="fas fa-download me-1"></i> Timeline Template (History)
+            </a>
+            <a href="cornell-notes-template.txt" class="download-btn">
+              <i class="fas fa-download me-1"></i> Cornell Notes (All Subjects)
+            </a>
+            <a href="prose_analysis_template.txt" class="download-btn">
+              <i class="fas fa-download me-1"></i> Prose Analysis (English)
+            </a>
+            <a href="poetry_analysis_template.txt" class="download-btn">
+              <i class="fas fa-download me-1"></i> Poetry Analysis (English)
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tips -->
+      <div class="tab-pane fade" id="tips">
+        <div class="section-card fade-in">
+          <h2>Tips for Learning</h2>
+          <ul>
+            <li>Practice coding every day.</li>
+            <li>Break projects into small tasks.</li>
+            <li>Use online resources and communities.</li>
+            <li>Stay curious—keep learning!</li>
+          </ul>
+          <div class="tip-box mt-3">
+            Consistency beats intensity—show up daily!
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p><i class="fas fa-code me-2"></i>Happy Coding!</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function animateOnScroll() {
+      document.querySelectorAll('.fade-in').forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) {
+          el.classList.add('visible');
+        }
+      });
+    }
+    window.addEventListener('scroll', animateOnScroll);
+    window.addEventListener('load', animateOnScroll);
+    document.querySelectorAll('[data-bs-toggle="pill"]').forEach(tab => {
+      tab.addEventListener('shown.bs.tab', function() {
+        const target = document.querySelector(this.getAttribute('href'));
+        target.querySelectorAll('.fade-in').forEach((el, i) => {
+          el.classList.remove('visible');
+          setTimeout(() => el.classList.add('visible'), i * 100);
+        });
+      });
+    });
+  </script>
+  <script>
+const texts = [
+  "This project introduces the core concepts of web development, including HTML structure, CSS styling, and JavaScript interactivity.",
+  "It features a clean, modern design with tabbed navigation for Overview, Resources, Downloads, and Learning Tips.",
+  "Learners can access downloadable notes and templates for CSS, JavaScript, history, and English subjects.",
+  "Interactive elements and animations enhance the learning experience, including a typing text effect and scroll-triggered fade-ins.",
+  "The project encourages consistent practice and provides useful tips and curated resources to support learners in building real web projects.",
+"Download 'CSS_Complete_Notes.pdf' to get a complete and well-structured guide on Cascading Style Sheets (CSS).",
+"Grab 'JS_Chapterwise_Notes.pdf' for chapter-wise breakdowns of JavaScript concepts and syntax.",
+"Use 'comparison-chart-template.txt' to visually compare historical events, empires, or ideas in a clean chart format.",
+"Fill out 'timeline-template.txt' to arrange historical facts in chronological order for quick revision.",
+"Organize your subject notes with 'cornell-notes-template.txt' using the proven Cornell note-taking strategy.",
+"Analyze stories better using 'prose_analysis_template.txt', tailored for English literature.",
+"Explore themes, rhyme, and meaning in poems using 'poetry_analysis_template.txt'.",
+"All downloads are free and formatted for easy printing or digital use, helping you study smarter."
+];
+
+  let textIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+  const typingSpeed = 100;
+  const pauseBetween = 2000;
+
+  function typeEffect() {
+    const currentText = texts[textIndex];
+    const typingElement = document.getElementById("typing-text");
+
+    if (!typingElement) return;
+
+    if (isDeleting) {
+      typingElement.textContent = currentText.substring(0, charIndex - 1);
+      charIndex--;
+    } else {
+      typingElement.textContent = currentText.substring(0, charIndex + 1);
+      charIndex++;
+    }
+
+    if (!isDeleting && charIndex === currentText.length) {
+      setTimeout(() => isDeleting = true, pauseBetween);
+    } else if (isDeleting && charIndex === 0) {
+      isDeleting = false;
+      textIndex = (textIndex + 1) % texts.length;
+    }
+
+    setTimeout(typeEffect, isDeleting ? typingSpeed / 2 : typingSpeed);
+  }
+
+  window.onload = function () {
+    typeEffect();
+  };
+  const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+// Show button on scroll
+window.onscroll = function() {
+  if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+    scrollTopBtn.style.display = "block";
+  } else {
+    scrollTopBtn.style.display = "none";
+  }
+};
+
+// Scroll to top on click
+scrollTopBtn.onclick = function() {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+</script>
+
+</body>
+</html>

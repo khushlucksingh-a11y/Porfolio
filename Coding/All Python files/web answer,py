@@ -1,0 +1,77 @@
+import time
+import sys
+import webbrowser
+
+# Define the quiz questions
+quiz_questions = [
+    {
+        "type": "true_false",
+        "question": "The earliest known writing system is cuneiform.",
+        "answer": "True"
+    },
+    {
+        "type": "fill_blank",
+        "question": "The ancient city of ________ is known for its Hanging Gardens.",
+        "answer": "Babylon"
+    },
+    {
+        "type": "true_false",
+        "question": "The Indus Valley Civilization had a well-planned urban infrastructure.",
+        "answer": "True"
+    },
+    {
+        "type": "fill_blank",
+        "question": "The Rosetta Stone was key to deciphering ________ hieroglyphs.",
+        "answer": "Egyptian"
+    },
+    {
+        "type": "true_false",
+        "question": "Mesopotamia is often referred to as the 'Cradle of Civilization'.",
+        "answer": "True"
+    }
+]
+
+def loading_bar():
+    print("Checking Answer...")
+    for i in range(31):
+        bar = '█' * i + '-' * (30 - i)
+        percent = int((i / 30) * 100)
+        sys.stdout.write(f'\r[{bar}] {percent}%')
+        sys.stdout.flush()
+        time.sleep(0.05)
+    print("\n")
+
+def search_web(query):
+    print(f"Searching the web for more information about: {query}")
+    search_query = query.replace(' ', '+')
+    url = f"https://www.google.com/search?q={search_query}"
+    webbrowser.open(url)
+
+def run_quiz():
+    score = 0
+    for idx, q in enumerate(quiz_questions, 1):
+        print(f"Question {idx}:")
+        if q["type"] == "true_false":
+            user_answer = input(f"(True/False) {q['question']} ").strip().capitalize()
+        elif q["type"] == "fill_blank":
+            user_answer = input(f"{q['question']} ").strip()
+        else:
+            print("Unknown question type.")
+            continue
+
+        loading_bar()
+
+        if user_answer == q["answer"]:
+            print("Correct!\n")
+            score += 1
+        else:
+            print(f"Incorrect. The correct answer is: {q['answer']}\n")
+
+        # Perform web search
+        search_web(q["question"])
+        print("\n" + "-"*50 + "\n")
+
+    print(f"Quiz Completed! Your score: {score}/{len(quiz_questions)}")
+
+if __name__ == "__main__":
+    run_quiz()

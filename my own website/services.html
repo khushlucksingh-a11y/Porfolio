@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Our Services</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* General Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #121212;
+      color: #e0e0e0;
+      line-height: 1.6;
+    }
+
+    a {
+      color: #89caff;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Navigation */
+    nav {
+      background-color: #1f1f1f;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #333;
+    }
+
+    nav h2 {
+      color: #ffffff;
+      font-size: 24px;
+    }
+
+    .nav-links a {
+      margin-left: 20px;
+      font-size: 16px;
+      color: #e0e0e0;
+    }
+
+    .nav-links a:hover {
+      color: #89caff;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      background-color: #1f1f1f;
+    }
+
+    header h1 {
+      font-size: 36px;
+      color: #ffffff;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    /* Service Cards */
+    .service {
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .service:hover {
+      transform: scale(1.02);
+    }
+
+    .service h3 {
+      color: #89caff;
+      margin-bottom: 10px;
+    }
+
+    .service p {
+      color: #cccccc;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #1f1f1f;
+      color: #999;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      border-top: 1px solid #333;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        margin-top: 10px;
+      }
+
+      .nav-links a {
+        margin-left: 0;
+        margin-right: 15px;
+        display: inline-block;
+      }
+
+      header h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+  
+</head>
+<body>
+<div id="particles-js"></div>
+  <!-- Navigation -->
+  <nav>
+    <h2>PyWebTools</h2>
+    <div class="nav-links">
+      <a href="EnhancedWebsite.html">Home</a>
+      <a href="about.html">About us</a>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header>
+    <h1>Our Services</h1>
+  </header>
+
+  <!-- Services Section -->
+  <div class="container">
+
+    <div class="service">
+      <h3>Python Script Simulation</h3>
+      <p>Run and visualize Python code in real-time directly from your browser. Great for demonstrations, education, and quick testing.</p>
+    </div>
+
+    <div class="service">
+      <h3>Custom Python Projects</h3>
+      <p>From automation tools to data pipelines, we craft custom Python solutions tailored to your business or academic needs.</p>
+    </div>
+
+    <div class="service">
+      <h3>Code Tutorials & Snippets</h3>
+      <p>Learn Python faster with hands-on tutorials, code snippets, and real-world mini-projects shared through our curated library.</p>
+    </div>
+
+    <div class="service">
+      <h3>One-on-One Mentorship</h3>
+      <p>Personal guidance sessions with Python experts to help you debug, learn, or accelerate your programming journey.</p>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 PyWebTools. All rights reserved. | <a href="mailto:contact@pywebtools.com">contact@pywebtools.com</a>
+  </footer>
+
+</body>
+</html>

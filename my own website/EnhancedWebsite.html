@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Website of all HTML Codes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reset and base styles */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', Arial, sans-serif;
+  background: #0f172a;
+  color: #f1f5f9;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Particles background */
+#particles-js {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+/* Main container */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 60px auto 30px auto;
+  background: rgba(30, 41, 59, 0.94);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(56, 189, 248, 0.15);
+  padding: 32px 24px 24px 24px;
+  backdrop-filter: blur(2px);
+}
+
+/* Header navigation */
+header {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+header a {
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 6px 16px;
+  border-radius: 8px;
+  transition: background 0.2s, color 0.2s;
+}
+header a:hover {
+  background: #38bdf8;
+  color: #0f172a;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+/* Headings */
+h1 {
+  text-align: center;
+  font-size: 2.7rem;
+  letter-spacing: 1.5px;
+  margin: 0 0 10px 0;
+  color: #f9fafb;
+  text-shadow: 0 2px 12px #38bdf8;
+}
+h2#typing-text {
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 400;
+  min-height: 2.2em;
+  color: #7dd3fc;
+  margin-bottom: 24px;
+  letter-spacing: 1px;
+}
+
+/* Table styles */
+table {
+  width: 100%;
+  margin: 30px 0 30px 0;
+  border-collapse: collapse;
+  box-shadow: 0 2px 24px rgba(56, 189, 248, 0.13);
+  background: rgba(15, 23, 42, 0.93);
+  border-radius: 12px;
+  overflow: hidden;
+}
+th, td {
+  padding: 14px 18px;
+  text-align: left;
+}
+th {
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 1.1em;
+  border-bottom: 2px solid #0ea5e9;
+}
+tr {
+  border-bottom: 1px solid #334155;
+}
+tr:last-child {
+  border-bottom: none;
+}
+td {
+  color: #f1f5f9;
+  font-size: 1em;
+}
+
+/* Project link button */
+a.btn-link {
+  background: #38bdf8;
+  color: #0f172a;
+  padding: 7px 22px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px #38bdf8;
+  display: inline-block;
+}
+a.btn-link:hover {
+  background: #0ea5e9;
+  color: #f1f5f9;
+  box-shadow: 0 0 16px #38bdf8;
+}
+
+/* Footer */
+footer {
+  margin-top: 34px;
+  padding-top: 18px;
+  font-size: 1.04rem;
+  text-align: center;
+  color: #7dd3fc;
+  border-top: 1px solid #334155;
+  letter-spacing: 0.5px;
+}
+
+/* Responsive design */
+@media (max-width: 700px) {
+  .container {
+    padding: 12px 4vw 18px 4vw;
+    max-width: 98vw;
+  }
+  h1 {
+    font-size: 2rem;
+  }
+  table, th, td {
+    font-size: 0.95em;
+    padding: 10px 8px;
+  }
+  header {
+    gap: 16px;
+    font-size: 1em;
+  }
+}
+  </style>
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+</head>
+<body>
+  <div id="particles-js"></div>
+  <div class="container">
+    <header>
+      <a href="a.html">About Me</a>
+      <a href="contact us.html">Contact Us</a>
+      <a href="services.html">Our Services</a>
+      <a href="tips.html">Tips for Coding</a>
+    </header>
+
+    <h1>Python & Web Development Hub</h1>
+    <h2 id="typing-text"></h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Project Name</th>
+          <th>Description</th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>All Code in One</td>
+          <td>A comprehensive collection of Python-related code snippets.</td>
+          <td><a href="C:\Users\Khushluck Singh\OneDrive\Desktop\Websites\Web1\ALL CODE IN ONE.html" class="btn-link" target="_blank">View Project</a></td>
+        </tr>
+        <tr>
+          <td>Game Hub</td>
+          <td>A collection of games including Rock, Paper, Scissors, Tic Tac Toe, Quiz Game, and Truth and Dare.</td>
+          <td><a href="C:\Users\Khushluck Singh\OneDrive\Desktop\Websites\Multi gmae web version.html" class="btn-link" target="_blank">View Project</a></td>
+        </tr>
+        <tr>
+          <td>Python Utilities</td>
+          <td>Handy Python scripts including calculators, file managers, and performance trackers.</td>
+          <td><a href="C:\Users\Khushluck Singh\OneDrive\Desktop\Websites\my own website\Python Untilities.html" class="btn-link" target="_blank">View Project</a></td>
+        </tr>
+        <tr>
+          <td>Web Development</td>
+          <td>HTML, CSS, and JavaScript projects for modern web development.</td>
+          <td><a href="Web Development.html" class="btn-link" target="_blank">View Project</a></td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <footer>
+      &copy; 2025 Python & Web Hub. Built for learning and fun. Made by Khushluck Singh
+    </footer>
+  </div>
+
+  <script>
+    // Particles.js configuration
+    particlesJS("particles-js", {
+      "particles": {
+        "number": {
+          "value": 80,
+          "density": {
+            "enable": true,
+            "value_area": 800
+          }
+        },
+        "color": {
+          "value": "#38bdf8"
+        },
+        "shape": {
+          "type": "circle",
+          "stroke": {
+            "width": 0,
+            "color": "#000000"
+          }
+        },
+        "opacity": {
+          "value": 0.5,
+          "random": false,
+          "anim": {
+            "enable": false,
+            "speed": 1,
+            "opacity_min": 0.1,
+            "sync": false
+          }
+        },
+        "size": {
+          "value": 3,
+          "random": true,
+          "anim": {
+            "enable": false,
+            "speed": 40,
+            "size_min": 0.1,
+            "sync": false
+          }
+        },
+        "line_linked": {
+          "enable": true,
+          "distance": 150,
+          "color": "#38bdf8",
+          "opacity": 0.4,
+          "width": 1
+        },
+        "move": {
+          "enable": true,
+          "speed": 2,
+          "direction": "none",
+          "random": false,
+          "straight": false,
+          "out_mode": "out",
+          "bounce": false,
+          "attract": {
+            "enable": false,
+            "rotateX": 600,
+            "rotateY": 1200
+          }
+        }
+      },
+      "interactivity": {
+        "detect_on": "canvas",
+        "events": {
+          "onhover": {
+            "enable": true,
+            "mode": "grab"
+          },
+          "onclick": {
+            "enable": true,
+            "mode": "push"
+          },
+          "resize": true
+        },
+        "modes": {
+          "grab": {
+            "distance": 140,
+            "line_linked": {
+              "opacity": 1
+            }
+          },
+          "push": {
+            "particles_nb": 4
+          }
+        }
+      },
+      "retina_detect": true
+    });
+    
+    // Typing effect
+    const texts = [
+      "Explore Python scripts and web projects",
+      "Learn through practical examples",
+      "Build your coding skills",
+      "Join our educational journey",
+      "Discover the world of coding with us",
+      "Enhance your programming knowledge",
+      "Create amazing projects with Python",
+      "Web development made easy",
+      "Your coding adventure starts here",
+      "From beginner to pro, we've got you covered",
+      "Unleash your creativity with code",
+      "Master Python and web development",
+      "Innovate with Python scripts",
+      "Transform ideas into reality with code",
+      "Join a community of passionate coders",
+      "Empower your coding journey",
+      "Learn, build, and share your projects",
+      "Coding is fun, let's explore together",
+      "Dicover the project on Python,HTML, CSS, and JavaScript",
+      "Your gateway to the world of programming",
+      "Start coding today and change your future",
+    ];
+    
+    let textIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typingSpeed = 100;
+    const pauseBetween = 2000;
+    
+    function typeEffect() {
+      const currentText = texts[textIndex];
+      
+      if (isDeleting) {
+        document.getElementById("typing-text").textContent = currentText.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        document.getElementById("typing-text").textContent = currentText.substring(0, charIndex + 1);
+        charIndex++;
+      }
+      
+      if (!isDeleting && charIndex === currentText.length) {
+        setTimeout(() => isDeleting = true, pauseBetween);
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        textIndex = (textIndex + 1) % texts.length;
+      }
+      
+      setTimeout(typeEffect, isDeleting ? typingSpeed / 2 : typingSpeed);
+    }
+    
+    // Start the typing effect after a short delay
+    setTimeout(typeEffect, 1000);
+  </script>
+</body>
+</html>

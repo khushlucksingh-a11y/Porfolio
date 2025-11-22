@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khushluck Singh | Portfolio</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #1e40af;
+    --text-color: #1f2937;
+    --light-text: #6b7280;
+    --bg-color: #ffffff;
+    --accent-color: #3b82f6;
+    --hover-color: #1d4ed8;
+    --section-bg: #f9fafb;
+    --gradient-1: #667eea;
+    --gradient-2: #764ba2;
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+}
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+.navbar a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+.navbar a:hover {
+    color: var(--primary-color);
+    background-color: rgba(37,99,235,0.1);
+}
+.navbar a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+.navbar a:hover::after {
+    width: 80%;
+}
+header {
+    min-height: 100vh;
+    padding: 8rem 5% 4rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,144C960,149,1056,139,1152,122.7C1248,107,1344,85,1392,74.7L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom; background-size: cover; opacity: 0.3;
+}
+header h1 { font-size: 3.5rem; font-weight: 700; margin-bottom: 1.5rem; animation: fadeInDown 1s ease; position: relative; z-index: 1; }
+header p { font-size: 1.2rem; max-width: 800px; margin: 0 auto 2rem; line-height: 1.8; animation: fadeInUp 1s ease 0.3s; animation-fill-mode: both; position: relative; z-index: 1; }
+header img { max-width: 250px; width: 100%; border-radius: 50%; margin-top: 2rem; border: 5px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.3); animation: fadeInUp 1s ease 0.6s; animation-fill-mode: both; position: relative; z-index: 1; transition: transform 0.3s ease; }
+header img:hover { transform: scale(1.05); }
+section { padding: 5rem 5%; background-color: var(--section-bg); }
+section:nth-child(even) { background-color: var(--bg-color); }
+section h2 { font-size: 2.5rem; color: var(--text-color); margin-bottom: 2rem; text-align: center; position: relative; padding-bottom: 1rem; }
+section h2::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 4px; background: linear-gradient(90deg, var(--primary-color), var(--accent-color)); border-radius: 2px; }
+section p { font-size: 1.1rem; color: var(--light-text); max-width: 900px; margin: 0 auto; line-height: 1.8; text-align: center; }
+section ol { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap:2rem; max-width:1000px; margin:3rem auto; padding:0; counter-reset: skill-counter; }
+section ol li { background:white; padding:2rem; border-radius:15px; box-shadow:0 5px 20px rgba(0,0,0,0.1); text-align:center; font-size:1.3rem; font-weight:600; color:var(--text-color); transition:all 0.3s ease; position:relative; counter-increment: skill-counter; border:2px solid transparent; }
+section ol li::before { content:counter(skill-counter); position:absolute; top:-15px; left:50%; transform:translateX(-50%); width:40px; height:40px; background:linear-gradient(135deg, var(--primary-color), var(--accent-color)); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1rem; font-weight:700; box-shadow:0 4px 10px rgba(37,99,235,0.3); }
+section ol li:hover { transform: translateY(-10px); box-shadow:0 15px 35px rgba(0,0,0,0.15); border-color: var(--primary-color); }
+section ol li:nth-child(1) { animation: fadeInUp 0.6s ease 0.1s both; }
+section ol li:nth-child(2) { animation: fadeInUp 0.6s ease 0.2s both; }
+section ol li:nth-child(3) { animation: fadeInUp 0.6s ease 0.3s both; }
+section ol li:nth-child(4) { animation: fadeInUp 0.6s ease 0.4s both; }
+section ol li:nth-child(5) { animation: fadeInUp 0.6s ease 0.5s both; }
+/* Projects Section Styles */
+#projects { background:linear-gradient(135deg,rgba(102,126,234,0.05) 0%,rgba(118,75,162,0.05) 100%);}
+table {width:100%;border-collapse:collapse;margin:4rem auto 2rem;background:white;box-shadow:0 4px 15px rgba(0,0,0,0.05);border-radius:15px;overflow:hidden;}
+table th,table td {padding:1rem;text-align:left;}
+table th {background:linear-gradient(135deg,var(--primary-color),var(--accent-color));color:white;}
+table tr:not(:first-child):hover {background:rgba(37,99,235,0.08);transition:background 0.2s;}
+table a {color:var(--primary-color);text-decoration:underline;transition:color 0.2s;}
+table a:hover {color:var(--hover-color);}
+/* Experience Section */
+#experice {background:linear-gradient(135deg,rgba(102,126,234,0.06) 0%,rgba(118,75,162,0.06) 100%);}
+/* Testimonials Modern Styles */
+#testimonials {background:linear-gradient(135deg,rgba(102,126,234,0.08) 0%,rgba(118,75,162,0.08) 100%);position:relative;overflow:hidden;}
+.testimonials-wrapper {display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:2rem;max-width:1200px;margin:3rem auto;position:relative;z-index:1;}
+.testimonial {background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);padding:2rem;border-radius:20px;box-shadow:0 8px 25px rgba(0,0,0,0.08);transition:all 0.4s ease;border:1px solid rgba(255,255,255,0.2);position:relative;overflow:hidden;}
+.testimonial h4 {margin-top:0;color:var(--primary-color);margin-bottom:0.7rem;}
+.testimonial p {color:var(--text-color);font-style:italic;text-align:left;}
+.testimonial:hover {transform:translateY(-8px) scale(1.02);box-shadow:0 20px 40px rgba(37,99,235,0.15);border-color:var(--primary-color);}
+/* Contact Section */
+#contact {padding-bottom:7rem;}
+@keyframes fadeInDown {from{opacity:0;transform:translateY(-30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeInUp {from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@media (max-width: 768px) {header h1{font-size:2.5rem;}header p{font-size:1rem;}.navbar{gap:1rem;padding:0.8rem 3%;}.navbar a{font-size:0.9rem;padding:0.4rem 0.8rem;}section h2{font-size:2rem;}section p{font-size:1rem;}header img{max-width:200px;}section ol{grid-template-columns:1fr;gap:1.5rem;}section ol li{font-size:1.2rem;}table{font-size:0.95rem;} .testimonials-wrapper{grid-template-columns:1fr;gap:1.5rem;margin:2rem auto;}.testimonial{padding:1.5rem;}}
+@media (max-width: 480px) {header{padding:6rem 3% 3rem;}header h1{font-size:2rem;}.navbar{gap:0.5rem;flex-wrap:wrap;}.navbar a{font-size:0.85rem;padding:0.3rem 0.6rem;}section{padding:3rem 5%;}section ol li{font-size:1.1rem;padding:1.5rem;}table th,table td{padding:0.6rem;} .testimonial{padding:1.1rem;} }
+html { scroll-behavior:smooth; }
+::selection {background-color:var(--primary-color); color:white;}
+::-moz-selection {background-color:var(--primary-color);color:white;}
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="#about">About Me</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#education">Education</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <h1>Welcome to Khushluck Singh's Portfolio</h1>
+        <p>Hi, I'm Khushluck Singh, a passionate web developer. I have done my 11th and 12th grades from Humanities
+                stream from Prudence school, Ashok Vihar. Since I have my interest in <b>Computer</b> in my school there
+                was a subject called <strong><b>Informatics Practices</b></strong> in which I learned Python and MySQL.
+                I have created this portfolio website to showcase my skills and projects.</p>
+        <img src="Screenshot_2025_0908_213428.png" alt="Khushluck Singh">        
+    </header>
+    <section>
+        <h2 id="about">About Me</h2>
+        <p>Hi, I'm Khushluck Singh, a passionate web developer. I completed my 11th and 12th grades in the Humanities stream from Prudence School, Ashok Vihar. During school, I discovered my interest in Computers, especially through the subject Informatics Practices, where I learned Python and MySQL.
+<br><br>
+I created this portfolio website to showcase my skills and projects. I am a curious and driven individual who thrives on turning ideas into real-world solutions. With a blend of creativity, technical skills, and dedication, I aim to deliver work that is both meaningful and high-quality, while continuously learning and evolving along the way.</p>
+    </section>
+    <section id="skills">
+        <h2>Skills</h2>
+        <ol>
+            <li>Python</li>
+            <li>MySQL</li>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>Problem Solving</li>
+        </ol>
+    </section>
+    <section id="projects">
+        <h2>Projects</h2>
+        <p>Here are some of the projects I've worked on:</p>
+        <table>
+            <tr>
+                <th>Project Name</th>
+                <th>Description</th>
+                <th>Technologies Used</th>
+            </tr>
+            <tr>
+                <td>Portfolio Website</td>
+                <td>A personal portfolio website to showcase my skills and projects.</td>
+                <td>HTML, CSS, JavaScript</td>
+            </tr>
+            <tr>
+                <td>GameHub</td>
+                <td>A web-based platform for users to create and share their own games.</td>
+                <td>HTML, CSS, JavaScript, Node.js</td>
+            </tr>
+            <tr>
+                <td>Python Rock Paper Scissors</td>
+                <td>A simple Python game that allows users to play Rock Paper Scissors against the computer.</td>
+                <td>Python</td>
+            </tr>
+            <tr>
+                <td>Python Tic Tac Toe</td>
+                <td>A simple Python game that allows users to play Tic Tac Toe against the computer.</td>
+                <td>Python</td>
+            </tr>
+        </table>
+    </section>
+    <section id="#experience">
+        <h2>Experience</h2>
+        <p>
+            I have worked on several projects during my academic journey, including web development projects and Python-based applications. My experience includes creating a personal portfolio website, developing simple games like Rock Paper Scissors and Tic Tac Toe using Python, and exploring database management with MySQL. These experiences have helped me enhance my technical skills and problem-solving abilities.
+        </p>
+    </section>
+    <section id="education">
+        <h2>Education</h2>
+        <p>
+            I completed my 11th and 12th grades in the Humanities stream from Prudence School, Ashok Vihar. During my time in school, I developed a strong interest in computers and programming, which led me to explore various technologies and programming languages.
+        </p>
+        <h3>Certifications</h3>
+        <table>
+        <tr>
+            <th>S.No</th>
+            <th>Certificate Name</th>
+            <th>Issued By</th>
+            <th>Year</th>
+            <th>Certificate Preview</th>
+        </tr>
+        <tr>
+            <td>1.</td>
+            <td>ChatGPT Mastery</td>
+            <td>Seekhe India</td>
+            <td>2025</td>
+            <td><a href="WhatsApp Image 2025-04-22 at 17.59.34_e27f2e74.jpg" target="_blank">ChatGPT Mastery Certificate</a></td>
+        </tr>
+        <tr>
+            <td>2.</td>
+            <td>Python Zero to Hero</td>
+            <td>Devtown</td>
+            <td>2025</td>
+            <td><a href="Certificate from Google.pdf" target="_blank">Python Zero to Hero Certificate(Google)</a></td>
+        </tr>
+        <tr>
+            <td>3.</td>
+            <td>Python Zero to Hero</td>
+            <td>Devtown</td>
+            <td>2025</td>
+            <td><a href="Certificate from Microsoft .pdf" target="_blank">Python Zero to Hero Certificate(Microsoft)</a></td>
+        </tr>
+        <tr>
+            <td>4.</td>
+            <td>Python Zero to Hero</td>
+            <td>Devtown</td>
+            <td>2025</td>
+            <td><a href="DevTown Participation Certificate .pdf" target="_blank">Python Zero to Hero Certificate(DevTown)</a></td>
+        </tr>
+        <tr>
+            <td>5.</td>
+            <td>Tailwind CSS</td>
+            <td>Devtown</td>
+            <td>2025</td>
+            <td><a href="Google Certificate of CSS.pdf" target="_blank">Tailwind CSS Certificate(Google)</a></td>
+        </tr>
+        <tr>
+            <td>6.</td>
+            <td>Tailwind CSS</td>
+            <td>Devtown</td>
+            <td>2025</td>
+            <td><a href="Microsoft Certificate of CSS.pdf" target="_blank">Tailwind CSS Certificate(Microsoft)</a></td>
+        </tr>
+        <tr>
+            <td>7.</td>
+            <td>Tailwind CSS</td>
+            <td>Devtown</td>
+            <td>2025</td>
+            <td><a href="wHWyn.pdf" target="_blank">Tailwind CSS Certificate(DevTown)</a></td>
+        </tr>
+        <tr>
+            <td>8.</td>
+            <td>Tailwind CSS(Certificate of Appreciation)</td>
+            <td>Devtown</td>
+            <td>2025</td>
+            <td><a href="ZvHrSx.pdf" target="_blank">Tailwind CSS Certificate(DevTown)</a></td>
+        </tr>
+        <tr>
+            <td>9.</td>
+            <td>Prompt Engineering</td>
+            <td>Seekhe India</td>
+            <td>2025</td>
+            <td><a href="image.png" target="_blank">Prompt Engineering Certificate</a></td>
+        </tr>
+        <tr>
+            <td>10.</td>
+            <td>Masterclass on Mastering ChatGPT</td>
+            <td>Physics Wallah Skills</td>
+            <td>2025</td>
+            <td><a href="65c1114e-a019-473c-8cc9-3cfc4ae42a45.png" target="_blank">Masterclass on Mastering ChatGPT Certificate</a></td>
+        </tr>
+    </table>
+    </section>
+    <section id="#testimonials">
+      <h2>Testimonials</h2>
+      <h3>What People Say About Me</h3>
+      <div class="testimonials-wrapper">
+        <div class="testimonial">
+          <h4>Ms. Neeru Bharduaj – Informatics Practices Teacher</h4>
+          <p>"Khushluck has shown impressive problem-solving skills and creativity in every coding project. His understanding of Python and MySQL stands out among his peers."</p>
+        </div>
+        <div class="testimonial">
+          <h4>Aditi Sharma – Classmate & Project Partner</h4>
+          <p>"Working with Khushluck was a great experience. He’s always organized, patient, and brings fresh ideas to the table."</p>
+        </div>
+        <div class="testimonial">
+          <h4>Ms. Priya Verma – Art Department Head</h4>
+          <p>"Khushluck combines artistic creativity with technical precision. His transition from art to web development reflects strong adaptability and curiosity."</p>
+        </div>
+      </div>
+    </section>
+    <section>
+        <h2 id="contact">Contact Me</h2>
+        <p>If you'd like to get in touch, feel free to reach out via email at <a href="mailto:khushlucksingh4@gmail.com">khushlucksingh4@gmail.com</a></p>
+    </section>
+    <script>
+// JS for Animated Scroll effect on Navbar
+const navbarLinks = document.querySelectorAll('.navbar a');
+navbarLinks.forEach(link => {
+    link.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if(href.startsWith('#')) {
+            e.preventDefault();
+            document.querySelector(href).scrollIntoView({behavior:'smooth'});
+        }
+    });
+});
+// JS for highlighting navbar on scroll
+window.addEventListener('scroll', () => {
+    const sections = document.querySelectorAll('section,header');
+    let scrollPos = window.scrollY+70;
+    sections.forEach(sec => {
+        if(scrollPos > sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+            navbarLinks.forEach(link => link.classList.remove('active'));
+            if(sec.id) {
+                let activeLink = document.querySelector('.navbar a[href="#'+sec.id+'"]');
+                if(activeLink) activeLink.classList.add('active');
+            } else {
+                document.querySelector('.navbar a[href="index.html"]').classList.add('active');
+            }
+        }
+    });
+});
+// JS for table row highlighting
+const certRows = document.querySelectorAll('table tr');
+certRows.forEach(row => {
+    row.addEventListener('mouseenter',()=>row.style.background='rgba(37,99,235,0.16)');
+    row.addEventListener('mouseleave',()=>row.style.background='');
+});
+    </script>
+</body>
+</html>

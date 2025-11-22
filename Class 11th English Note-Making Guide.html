@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>English Note-Making Mastery</title>
+  <meta name="description" content="A professional, student-friendly site that teaches English note-making mastery with templates, analysis, and study strategies." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --text: #e5e7eb;
+      --brand: #7c3aed;
+      --brand-2: #06b6d4;
+      --accent: #22c55e;
+      --card: #111827;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.25);
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      color: var(--text);
+      background: linear-gradient(180deg, #0b1024 0%, #0f172a 100%);
+      line-height: 1.6;
+    }
+
+    /* HEADER + NAV */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
+      border-bottom: 1px solid rgba(124,58,237,.25);
+      padding: 12px 0;
+    }
+
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+    }
+
+    .logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: conic-gradient(from 210deg, var(--brand), var(--brand-2), var(--accent), var(--brand));
+      transition: transform .3s ease;
+    }
+    .logo:hover { transform: rotate(20deg) scale(1.1); }
+
+    .brand-text span {
+      display: block;
+      font-weight: 800;
+      font-size: 1.1rem;
+      line-height: 1.2;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-weight: 600;
+      font-size: .95rem;
+    }
+
+    .nav-links a {
+      color: #e5e7eb;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: background .25s ease, color .25s ease, transform .25s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(124,58,237,.25);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .nav-links .cta {
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #fff;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 8px 16px;
+      box-shadow: 0 4px 12px rgba(124,58,237,.35);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .nav-links .cta:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 6px 18px rgba(124,58,237,.55);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 64px 24px 28px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-family: Nunito, Inter, sans-serif;
+      font-weight: 800; line-height: 1.1;
+      font-size: clamp(2rem, 3.8vw + 1rem, 3.6rem);
+      margin-bottom: 16px;
+    }
+    .gradient {
+      background: linear-gradient(135deg, #fff, #c7d2fe 40%, #a5f3fc);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-shadow: 0 6px 20px rgba(6,182,212,.15);
+    }
+    .hero p { max-width: 60ch; margin: 0 auto; opacity: .92; }
+
+    /* CONTENT */
+    .content {
+      background: rgba(255,255,255,.02);
+      border: 1px solid rgba(124,58,237,.2);
+      border-radius: var(--radius);
+      padding: 24px; margin: 28px 0;
+      box-shadow: var(--shadow);
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .content:hover { border-color: var(--brand); transform: translateY(-3px); }
+
+    .content h2 { font-family: Nunito; font-weight: 700; margin-top: 0; }
+
+    .card {
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(124,58,237,.22);
+      border-radius: 16px;
+      padding: 16px; margin-bottom: 20px;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .card:hover { transform: translateY(-4px) scale(1.02); border-color: var(--brand); }
+
+    .card h3 { margin: 0 0 10px; font-size: 1.1rem; }
+
+    .code {
+      background: #0b1228;
+      border: 1px solid rgba(124,58,237,.3);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: .9rem;
+      white-space: pre-wrap;
+    }
+
+    footer {
+      border-top: 1px solid rgba(124,58,237,.2);
+      background: #0b0f1f;
+      padding: 24px; margin-top: 40px; text-align: center;
+      font-size: .9rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="navbar wrap">
+      <div class="brand">
+        <div class="logo"></div>
+        <div class="brand-text">
+          <span>English Note-Making</span>
+          <span>Mastery</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#start">Start</a>
+        <a href="#what">What?</a>
+        <a href="#steps">Steps</a>
+        <a href="#rules">Rules</a>
+        <a href="#shortforms">Short Forms</a>
+        <a href="#example">Example</a>
+        <a href="#fundamentals">Fundamentals</a>
+        <a href="#techniques">Techniques</a>
+        <a href="#templates">Templates</a>
+        <a href="#examples">Examples</a>
+        <a href="#revision" class="cta">Get Templates</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="wrap">
+    <section class="hero" id="start">
+      <h1><span class="gradient">Master English Note-Making</span> for Exams</h1>
+      <p>Learn clear, concise, and exam-ready methods to capture only what matters from your English texts. Use templates, analysis methods, and strategies to study smarter.</p>
+    </section>
+
+    <!-- CONTENT SECTIONS -->
+    <section class="content" id="what">
+      <h2>1) What is Note-Making?</h2>
+      <ul>
+        <li>Writing down important points only</li>
+        <li>Use short words/phrases (not full sentences)</li>
+        <li>Helps to remember quickly</li>
+      </ul>
+    </section>
+
+    <section class="content" id="steps">
+      <h2>2) Steps in Note-Making</h2>
+      <ul>
+        <li>Read the passage carefully</li>
+        <li>Underline main points</li>
+        <li>Make short notes using headings & sub-headings</li>
+        <li>Use symbols & short forms</li>
+        <li>Write a summary at the end</li>
+      </ul>
+    </section>
+
+    <section class="content" id="rules">
+      <h2>3) Rules to Remember</h2>
+      <ul>
+        <li>No full sentences → only phrases</li>
+        <li>Use bullets or numbers for order</li>
+        <li>Keep it clear & neat</li>
+        <li>Always give a title</li>
+      </ul>
+    </section>
+
+    <section class="content" id="shortforms">
+      <h2>4) Common Short Forms</h2>
+      <div class="card"><b>govt.</b> = government</div>
+      <div class="card"><b>edu.</b> = education</div>
+      <div class="card"><b>imp.</b> = important</div>
+      <div class="card"><b>dev.</b> = development</div>
+      <div class="card"><b>intl.</b> = international</div>
+      <div class="card"><b>&</b> = and</div>
+    </section>
+
+    <section class="content" id="example">
+      <h2>5) Example</h2>
+      <div class="card">
+        <h3>Passage (short):</h3>
+        <p>“Pollution is a big problem today. It is caused by vehicles, factories and waste. It affects health and environment. We must control it.”</p>
+      </div>
+      <div class="card">
+        <h3>Notes:</h3>
+<pre class="code">
+Title: Pollution
+
+Causes
+  1.1 Vehicles
+  1.2 Factories
+  1.3 Waste
+
+Effects
+  2.1 Health
+  2.2 Environment
+
+Solution → Control needed
+</pre>
+      </div>
+      <div class="card">
+        <h3>Summary:</h3>
+        <p>Pollution, caused by vehicles, factories, and waste, harms health and environment. It must be controlled.</p>
+      </div>
+    </section>
+
+    <section class="content" id="fundamentals">
+      <h2>6) Note-Making Fundamentals</h2>
+      <ul>
+        <li><b>Better Retention:</b> Writing helps store info in memory.</li>
+        <li><b>Quick Revision:</b> Condensed notes save time.</li>
+        <li><b>Connections:</b> Link themes, characters, and devices.</li>
+        <li><b>Confidence:</b> Organized notes improve exam prep.</li>
+      </ul>
+    </section>
+
+    <section class="content" id="techniques">
+      <h2>7) Techniques</h2>
+      <div class="card">
+        <h3>Literary Device Analysis</h3>
+        <pre class="code">Device: [Type]
+Quote: [Text]
+Effect: [Impact]</pre>
+      </div>
+      <div class="card">
+        <h3>Character Profile</h3>
+        <pre class="code">Name:
+Traits:
+Motivations:
+Relationships:
+Development:
+Quotes:</pre>
+      </div>
+      <div class="card">
+        <h3>Theme Identification</h3>
+        <pre class="code">Theme:
+Evidence 1:
+Evidence 2:
+Development:
+Resolution:</pre>
+      </div>
+    </section>
+
+    <section class="content" id="templates">
+      <h2>8) Templates</h2>
+      <div class="card">
+        <h3>Poetry Analysis</h3>
+        <pre class="code">Title & Poet:
+Form & Structure:
+Themes:
+Devices:
+Tone & Mood:
+Key Quotes:</pre>
+      </div>
+      <div class="card">
+        <h3>Prose Analysis</h3>
+        <pre class="code">Title & Author:
+Setting:
+Characters:
+Plot:
+Themes:
+Narrative Style:</pre>
+      </div>
+      <div class="card">
+        <h3>Drama Analysis</h3>
+        <pre class="code">Play & Playwright:
+Act/Scene:
+Characters:
+Events:
+Techniques:
+Themes:</pre>
+      </div>
+    </section>
+
+    <section class="content" id="examples">
+      <h2>9) Examples</h2>
+      <div class="card">
+        <h3>Poetry Example: Sonnet 18</h3>
+        <p><b>Theme:</b> Eternal beauty through poetry</p>
+        <p><b>Quote:</b> “So long lives this, and this gives life to thee”</p>
+      </div>
+      <div class="card">
+        <h3>Prose Example: The Luncheon</h3>
+        <p><b>Theme:</b> Exploitation of kindness, social pretension</p>
+        <p><b>Quote:</b> “I have had my revenge at last”</p>
+      </div>
+    </section>
+
+    <section class="content" id="revision">
+      <h2>10) Revision Strategies</h2>
+      <ul>
+        <li>Day 1 → Take detailed notes</li>
+        <li>Day 3 → Quick review</li>
+        <li>Day 7 → Comprehensive review</li>
+        <li>Day 21 → Test yourself</li>
+        <li>Day 50 → Final exam review</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p><b>English Note-Making Mastery</b> — Learn smart, write less, remember more.</p>
+    <p>© 2025 English Note-Making Guide • Student-friendly edition.</p>
+  </footer>
+</body>
+</html>

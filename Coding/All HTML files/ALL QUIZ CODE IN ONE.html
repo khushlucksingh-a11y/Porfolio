@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AllinOne for Python Codes</title>
+  <!-- Link to a professional font -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Link to Highlight.js CSS for syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="style.css">
+<script>
+    document.querySelector("summary").addEventListener("click", function() {
+        let details = this.parentElement;
+        details.open = !details.open;
+    });
+</script>
+
+<style>
+details {
+    display: block;
+}
+summary {
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div id="particles-js"></div>
+  <header>
+    <a href="about.html" class="about-button">About Me</a>
+    <a href="tips for coding.html" class="tips-button">Coding Tips</a>
+    <a href="our services.html" class="services-button">Our Services</a>
+    <a href="contact us.html" class="contact-button">Contact Us</a>
+
+<style>
+  .about-button {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #38bdf8;
+    color: #0f172a;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+
+  .about-button:hover {
+    background-color: #0ea5e9;
+    transform: translateY(-2px);
+  }
+</style>
+
+    <h1>ALL CODE IN ONE</h1>
+    <i><b><p>Empowering your Python journey with educational, engaging scripts and interactive web tools. <br>Discover the fun side of Python with hands-on scripts and creative coding experiences. <br>Your all-in-one hub for learning Python through fun scripts and practical web coding.</p></b></i>
+    <img src="download (3).jpg" alt="centered image" class="centered-image">
+  </header>
+
+  <main>
+<details>
+    <summary>Basic Python with Coding classes</summary>
+    <details>
+      <summary>Utilities & Calculators</summary>
+      <div class="details-content">
+        <details>
+            <summary>Voting Eligibility Checker</summary>
+            <pre><code>
+# Voting Eligibility Checker
+
+# Get user input
+age = int(input("Enter your age: "))
+has_voter_id = input("Do you have a Voter ID card? (yes/no): ").strip().lower()
+
+# Check eligibility
+if age < 18:
+    print("You are not eligible to vote.")
+else:
+    if has_voter_id == "yes":
+        print("You are eligible to vote.")
+    else:
+        print("You need a Voter ID card to vote.")
+            </code></pre>
+        </details>
+        <details>
+            <summary>Report card Generator</summary>
+            <pre><code>
+# Report Card Generator
+
+def calculate_grade(percentage):
+    if percentage >= 90:
+        return "A+"
+    elif percentage >= 80:
+        return "A"
+    elif percentage >= 70:
+        return "B+"
+    elif percentage >= 60:
+        return "B"
+    elif percentage >= 50:
+        return "C"
+    else:
+        return "F"
+
+def generate_report_card():
+    print("------ Student Report Card Generator ------")
+    name = input("Enter Student Name: ")
+    roll = input("Enter Roll Number: ")
+    num_subjects = int(input("Enter number of subjects: "))
+
+    subjects = {}
+    for i in range(num_subjects):
+        subject = input(f"Enter name of subject {i+1}: ")
+        marks = float(input(f"Enter marks for {subject} (out of 100): "))
+        subjects[subject] = marks
+
+    total_marks = sum(subjects.values())
+    percentage = total_marks / num_subjects
+    grade = calculate_grade(percentage)
+
+    # Display result
+    print("\n--- REPORT CARD ---")
+    print(f"Name: {name}")
+    print(f"Roll No: {roll}")
+    for subject, marks in subjects.items():
+        print(f"{subject}: {marks}")
+    print(f"Total Marks: {total_marks} / {num_subjects*100}")
+    print(f"Percentage: {percentage:.2f}%")
+    print(f"Grade: {grade}")
+
+    # Save to file
+    with open("report_card.txt", "a") as f:
+        f.write("\n--- REPORT CARD ---\n")
+        f.write(f"Name: {name}\n")
+        f.write(f"Roll No: {roll}\n")
+        for subject, marks in subjects.items():
+            f.write(f"{subject}: {marks}\n")
+        f.write(f"Total Marks: {total_marks} / {num_subjects*100}\n")
+        f.write(f"Percentage: {percentage:.2f}%\n")
+        f.write(f"Grade: {grade}\n")
+        f.write("-" * 25 + "\n")
+
+# Run the program
+generate_report_card()
+            </code></pre>
+        </details>
+        <details>
+            <summary>Student Performance Tracker</summary>
+<p>Sample Data</p>
+<p>Name,English,Political Science,History,Physical Education,Informatics Practices<br>
+Khushluck,11,14,21,13,27<br>
+Aayushi,17,19,22,15,24<br>
+Rohan,14,16,19,12,25<br>
+Sneha,20,18,23,20,29<br>
+Aarav,12,15,17,14,21<br>
+Meera,18,20,24,16,30<br>
+Pranav,13,14,20,15,23<br>
+Diya,15,17,22,18,26<br></p>
+            <pre><code>
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load student data from CSV file
+data = pd.read_csv('Book1.csv')
+
+def display_menu():
+    print("\n--- Student Performance Analyzer ---")
+    print("1. View All Records")
+    print("2. Student Wise Average")
+    print("3. Subject Wise Average")
+    print("4. Highest and Lowest Scorers")
+    print("5. Visualize Subject Wise Performance")
+    print("6. Search Student Record")
+    print("0. Exit")
+
+def view_all_records():
+    print("\nAll Student Records:\n")
+    print(data)
+
+def student_wise_average():
+    print("\nStudent Wise Averages:\n")
+    data['Average'] = data.iloc[:, 1:].mean(axis=1)
+    print(data[['Name', 'Average']])
+
+def subject_wise_average():
+    print("\nSubject Wise Averages:\n")
+    print(data.iloc[:, 1:].mean())
+
+def high_low_scores():
+    print("\nTop and Bottom Performers in Each Subject:\n")
+    for subject in data.columns[1:]:
+        top_student = data.loc[data[subject].idxmax()]['Name']
+        low_student = data.loc[data[subject].idxmin()]['Name']
+        print(f"{subject}: Highest - {top_student}, Lowest - {low_student}")
+
+def visualize_subject_performance():
+    subjects = data.columns[1:]
+    avg_scores = data[subjects].mean()
+    
+    plt.figure(figsize=(8, 5))
+    plt.bar(subjects, avg_scores, color='skyblue')
+    plt.title('Average Scores by Subject')
+    plt.xlabel('Subjects')
+    plt.ylabel('Average Score')
+    plt.grid(axis='y')
+    plt.tight_layout()
+    plt.show()
+
+def search_student():
+    name = input("Enter student name to search: ").strip().capitalize()
+    result = data[data['Name'] == name]
+    if not result.empty:
+        print("\nStudent Record:\n", result)
+    else:
+        print("Student not found!")
+
+# Main Program Loop
+while True:
+    display_menu()
+    choice = input("Enter your choice: ")
+
+    if choice == '1':
+        view_all_records()
+    elif choice == '2':
+        student_wise_average()
+    elif choice == '3':
+        subject_wise_average()
+    elif choice == '4':
+        high_low_scores()
+    elif choice == '5':
+        visualize_subject_performance()
+    elif choice == '6':
+        search_student()
+    elif choice == '0':
+        print("Exiting program.")
+        break
+    else:
+        print("Invalid choice. Please enter a valid option.")
+            </code></pre>
+        </details>
+        <details>
+            <summary>Odd or Even</summary>
+            <pre><code>
+number = int(input("Enter a number."))
+if number%2 == 0:
+    print("Number is even.")
+else:
+    print("Number is odd.")
+            </code></pre>
+        </details>
+        <details>
+            <summary>Notifier</summary>
+            <pre><code>
+from plyer import notification
+
+notification.notify(
+    title='Reminder',
+    message='Trail!',
+    timeout=10  # Duration in seconds
+)
+</pre></code>               
+        </details>
+        <details>
+            <summary>File managing</summary>
+            <p>Next Toppers is a New Delhi-based edtech platform founded in 2023 by educators Digraj Singh Rajput, Shobhit Nirwan, and Prashant Kirad, offering CBSE-aligned live and recorded classes, test series, and personalized learning tools for students in grades 9�12.&#x20;<br>
+The registered office address for Next Toppers is: <br>
+Educrypt Edu Solutions Pvt. Ltd.<br>
+4824-G, No. 13, Balbir Nagar Extension<br>
+Shahdara, East Delhi<br>
+Delhi � 110032<br>
+IndiaThe registered office address for Next Toppers is:<br>
+4824-G, No. 13, Balbir Nagar Extension<br>
+Shahdara, East Delhi<br>
+Delhi � 110032<br>
+IndiaThe registered office address for Next Toppers is:<br>
+Educrypt Edu Solutions Pvt. Ltd.<br>
+4824-G, No. 13, Balbir Nagar Extension<br>
+Shahdara, East Delhi<br>
+Delhi � 110032
+India</p>
+<pre><code>
+    file = open("file.txt" , "r")
+data = file.read()
+print(data)
+file.close()
+
+file = open("file.txt" , "w")
+file.write("Next Toppers is a New Delhi-based edtech platform founded in 2023 by educators Digraj Singh Rajput, Shobhit Nirwan, and Prashant Kirad, offering CBSE-aligned live and recorded classes, test series, and personalized learning tools for students in grades 9–12.&#x20;\n")
+file.close()'''
+
+'''file = open("file.txt" , "a")
+file.write("""The registered office address for Next Toppers is:
+Educrypt Edu Solutions Pvt. Ltd.
+4824-G, No. 13, Balbir Nagar Extension
+Shahdara, East Delhi
+Delhi – 110032
+India""")
+file.close()
+
+file = open("file.txt", "r")
+data = file.readlines ()
+for i in data:
+    if i[0] == "T":
+        print(i)
+    else:
+        print("Not feasible")
+print(data)
+file.close()
+</code></pre>
+        </details>
+        <details>
+            <summary>Nature of Roots</summary>
+            <pre><code>
+a = int(input("Enter value of a: "))
+b = int(input("Enter value of b: "))
+c = int(input("Enter value of c: "))
+
+d = b*b - 4*a*c
+print("The value of d is", d)
+if d > 0:
+    print("The equation has two real roots.")
+elif d == 0:
+    print("The equation has one real root.")
+else:
+    print("The equation has no real roots.")
+            </code></pre>
+        </details>
+        <details>
+            <summary>Hacking</summary>
+            <pre><code>
+import time
+import sys
+import random
+import os
+
+print("Welcome to the Hacking Simulation!")
+print("selection of tings that you can hack:")
+print("1. ATM")
+print("2. Bank")
+print("3. Computer")
+print("4. Phone")
+print("5. WiFi")
+print("6. Camera")
+
+choice = input("Enter your choice (1-6): ")
+if choice not in ['1', '2', '3', '4', '5', '6']:
+    print("Invalid choice. Please select a number between 1 and 6.")
+    print('Enter the right choice')
+
+target_name = ["ATM", "Bank", "Computer", "Phone", "WiFi", "Camera"]
+target = target_name[int(choice) - 1]
+print("Connecting to " + target + "...")
+time.sleep(1)
+print("This is the use of time")
+print("Establishing secure connection...")
+
+
+spinner = ['|,', '/', '-', '\\']
+for i in range(10):
+    sys.stdout.write("\b" + spinner[i % len(spinner)])
+    sys.stdout.flush()
+    time.sleep(2)
+print("\bConnection established.✔\n")
+
+print("Bypassing firewall...")
+for i in range(31):
+    bar = '█' * i + '-' * (30 - i)
+    percent = int((i / 30) * 100)
+    sys.stdout.write(f'\r[{bar}] {percent}%')
+    sys.stdout.flush()
+    time.sleep(0.05)
+            </code></pre>
+        </details>
+        <details>
+            <summary>Eligible to vote</summary>
+            <pre><code>
+age = int(input("Enter your age."))
+if age>= 18:
+    print("The candiate is eligible to vote")
+else:
+        print("The candiate is not eligible to vote")
+            </code></pre>
+        </details>
+        <details>
+            <summary>Celcius to Faranite</summary>
+            <pre><code>
+Celcius = float(input("Enter value for Celcius:"))
+Faranite = Celcius * 1.8 + 32 
+print("temperature in Faranite is", Faranite) 
+            </code></pre>
+        </details>
+        <details>
+            <summary>Simple Interest</summary>
+            <pre><code>
+P = int(input("Enter value for P"))
+R = int(input("Enter value for R"))
+T = int(input("Enter value for T"))
+SI = P*R*T/100
+print(SI)
+            </code></pre>
+        </details>
+        <details>
+        <summary>grade acc to marks</summary>
+         <pre><code>
+marks = int(input("Enter marks."))
+if marks >= 90:
+    print("A+")
+elif marks >= 80 and marks < 90:
+    print('A')
+elif marks >= 70 and marks < 80:
+    print('B')
+elif marks >= 60 and marks < 70:
+    print('C')
+else:
+    print("Fail")
+</pre></code>
+</summary>
+</details>
+        <details>
+          <summary>Prime or not</summary>
+          <div class="details-content">
+            <pre><code class="language-python">
+              def is_prime(num):
+    if num <= 1:
+        return False
+    if num == 2:
+        return True  # 2 is the only even prime number
+    if num % 2 == 0:
+        return False
+    for i in range(3, int(num ** 0.5) + 1, 2):
+        if num % i == 0:
+            return False
+    return True
+
+# Get user input
+try:
+    number = int(input("Enter a number: "))
+    if is_prime(number):
+        print(f"{number} is a Prime Number ✅")
+    else:
+        print(f"{number} is NOT a Prime Number ❌")
+except ValueError:
+    print("Invalid input. Please enter a valid integer.")
+            </code></pre>
+          </div>
+        </details>
+          <details>
+            <summary>Finding D</summary>
+             <div class="details-content">
+                <pre><code class="language-python">
+a = int(input("Enter value of a: "))
+b = int(input("Enter value of b: "))
+c = int(input("Enter value of c: "))
+d = b*b - 4*a*c
+print("The value of d is", d)
+                </code></pre>
+             </div>
+          </details>
+
+          <details>
+            <summary>Leap year or not</summary>
+            <div class="details-content">
+                <pre><code class="language-python">
+year = input("Enter the year")
+if year % 4 == 0:
+    print("This year is a leap year")
+else:
+    print("This year is not a leap year")
+                </code></pre>
+             </div>
+          </details>
+
+          <details>
+            <summary>Leap year</summary>
+            <div class="details-content">
+                <pre><code class="language-python">
+def is_leap_year(year):
+    # Leap year is divisible by 4, but not by 100 unless also divisible by 400
+    if (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0):
+        return True
+    else:
+        return False
+
+# Get user input
+try:
+    year = int(input("Enter a year: "))
+    if is_leap_year(year):
+        print(f"{year} is a Leap Year ✅")
+    else:
+        print(f"{year} is not a Leap Year ❌")
+except ValueError:
+    print("Invalid input. Please enter a valid year (e.g., 2024).")
+                </code></pre>
+             </div>
+          </details>
+
+          <details>
+            <summary>Area or Perimeter or Table for the product of L*B</summary>
+             <div class="details-content">
+                <pre><code class="language-python">
+L = float(input("Enter the length of the rectangle: "))
+B = float(input("Enter the breadth of the rectangle: "))
+
+print("1 For area")
+print("2 For perimeter")
+print("3 For table of product of length and breadth")
+
+choice = input("Enter your choice {1, 2 or 3}: ")
+
+if choice == '1':
+    area = L * B
+    print("Area of the rectangle is", area)
+elif choice == '2':
+    perimeter = 2 * (L + B)
+    print("Perimeter of the rectangle is", perimeter)
+elif choice == '3':
+    product = L * B
+    print(f"Multiplication Table of {product}:")
+    for i in range(1, 11):
+        print(f"{product} x {i} = {product * i}")
+else:
+    print("Invalid choice")
+    restart = input("Do you want to restart the program? (yes/no): ")
+    if restart.lower() == 'yes':
+        # Restart the program
+        exec(open(__file__).read())
+    else:
+        print("Exiting the program.")
+                </code></pre>
+             </div>
+          </details>
+
+          <details>
+            <summary>Area or Perimeter</summary>
+             <div class="details-content">
+                <pre><code class="language-python">
+L = float(input("Enter the length of the rectangle: "))
+B = float(input("Enter the breadth of the rectangle: "))
+
+print("1 For area")
+print("2 For perimeter")
+
+choice = input("Enter your choice {1 or 2}: ")
+
+if choice == '1':
+    area = L * B
+    print("Area of the rectangle is", area)
+elif choice == '2':
+    perimeter = 2 * (L + B)
+    print("Perimeter of the rectangle is", perimeter)
+else:
+    print("Invalid choice")
+                </code></pre>
+             </div>
+          </details>
+
+          <details>
+            <summary>Turtle</summary>
+             <div class="details-content">
+                <pre><code class="language-python">
+import turtle
+
+t = turtle.Turtle()
+t.speed(3)
+t.pensize(5)
+
+def draw_K(x, y):
+    t.penup()
+    t.goto(x, y)
+    t.pendown()
+    t.goto(x, y + 100)         # Vertical line
+    t.penup()
+    t.goto(x, y + 50)          # Middle point for diagonals
+    t.pendown()
+    t.goto(x + 30, y + 100)    # Upper diagonal
+    t.penup()
+    t.goto(x, y + 50)
+    t.pendown()
+    t.goto(x + 30, y)          # Lower diagonal
+
+def draw_H(x, y):
+    t.penup()
+    t.goto(x, y)
+    t.pendown()
+    t.goto(x, y + 100)
+    t.penup()
+    t.goto(x + 30, y)
+    t.pendown()
+    t.goto(x + 30, y + 100)
+    t.penup()
+    t.goto(x, y + 50)
+    t.pendown()
+    t.goto(x + 30, y + 50)
+
+def draw_U(x, y):
+    t.penup()
+    t.goto(x, y + 100)
+    t.pendown()
+    t.goto(x, y)
+    t.goto(x + 30, y)
+    t.goto(x + 30, y + 100)
+
+def draw_S(x, y):
+    t.penup()
+    t.goto(x + 30, y + 100)
+    t.pendown()
+    t.goto(x, y + 100)
+    t.goto(x, y + 50)
+    t.goto(x + 30, y + 50)
+    t.goto(x + 30, y)
+    t.goto(x, y)
+
+def draw_L(x, y):
+    t.penup()
+    t.goto(x, y + 100)
+    t.pendown()
+    t.goto(x, y)
+    t.goto(x + 30, y)
+
+def draw_C(x, y):
+    t.penup()
+    t.goto(x + 30, y + 100)
+    t.pendown()
+    t.goto(x, y + 100)
+    t.goto(x, y)
+    t.goto(x + 30, y)
+
+def draw_K_again(x, y):
+    draw_K(x, y)
+
+# Coordinates to start each letter
+start_x = -300
+spacing = 50
+
+draw_K(start_x, 0)
+draw_H(start_x + spacing, 0)
+draw_U(start_x + spacing * 2, 0)
+draw_S(start_x + spacing * 3, 0)
+draw_H(start_x + spacing * 4, 0)
+draw_L(start_x + spacing * 5, 0)
+draw_U(start_x + spacing * 6, 0)
+draw_C(start_x + spacing * 7, 0)
+draw_K(start_x + spacing * 8, 0)
+
+turtle.done()
+                </code></pre>
+             </div>
+          </details>
+
+          <details>
+            <summary>Countdown</summary>
+             <div class="details-content">
+                <pre><code class="language-python">
+import time
+
+def countdown(t):
+    while t:
+        mins, secs = divmod(t, 60)
+        timer = '{:02d}:{:02d}'.format(mins, secs)
+        print(timer, end='\r')  # Overwrite the line each second
+        time.sleep(1)
+        t -= 1
+    print("Time's up!")
+
+try:
+    t = int(input("Enter the time in seconds: "))
+    countdown(t)
+except ValueError:
+    print("Invalid input. Please enter an integer.")
+                </code></pre>
+             </div>
+          </details>
+
+          <details>
+            <summary>Add 2 Numbers</summary>
+             <div class="details-content">
+                <pre><code class="language-python">num1 = int(input("Enter first number: "))
+num2 = float(input("Enter second number: "))
+sum = num1 + num2
+print("The sum of", num1, "and", num2, "is", sum)</code></pre>
+             </div>
+          </details>
+
+          <details>
+            <summary>Add 2 Numbers + Good Morning</summary>
+             <div class="details-content">
+                <pre><code class="language-python">a = int(input("Enter Value for a:"))
+b = int(input("Enter value for b:"))
+c = a + b
+print("Good Morning", c)</code></pre>
+             </div>
+          </details>
+
+          <details>
+            <summary>Swap 3 Numbers</summary>
+             <div class="details-content">
+                <pre><code class="language-python">a = float(input("Enter the first number: "))
+b = float(input("Enter the second number: "))
+c = int(input("Enter the third number: "))
+
+print("Before swapping nubers are:\n", a, b, c)
+
+a, b, c = c, a, b
+
+print("After swapping numbers are:\n", a, b, c)</code></pre>
+             </div>
+          </details>
+
+          <details>
+            <summary>Data Stack Structure</summary>
+             <div class="details-content">
+                <pre><code class="language-python">
+from pygorithm.data_structures import stack
+
+# create stack
+s = stack. Stack()
+
+# get the code for stack
+# algorithm implementation
+code = s.get_code()
+
+# print code
+print(code)
+                </code></pre>
+             </div>
+          </details>
+
+          <details>
+            <summary>Area and Perimeter of Rectangle</summary>
+             <div class="details-content">
+                <pre><code class="language-python">a = int(input("Enter value for a:"))
+b = int(input("Enter value for b:"))
+l = int(input("Enter value for l:"))
+b = int(input("Enter value for b:"))
+
+Area = a*b
+Perimeter = 2*l*b
+
+print("The Area for the rectangle is", Area)
+print("The perimeter for the rectangle is", Perimeter)</code></pre>
+             </div>
+          </details>
+
+          <details>
+            <summary>Area and Perimeter of Circle</summary>
+             <div class="details-content">
+                <pre><code class="language-python">r = int(input("Enter value for r:"))
+
+area = 3.14*r*r
+perimeter = 2*3.14*r
+
+print("Area for the circle is:", area)
+print("Perimeter for the circle is:", perimeter)</code></pre>
+             </div>
+          </details>
+
+          <details>
+            <summary>Area of Square and Triangle</summary>
+             <div class="details-content">
+                <pre><code class="language-python">a = int(input("Enter value for a:"))
+c = int(input("Enter value for c:"))
+d = int(input("Enter value for d:"))
+
+Area_of_square = a*a
+Area_of_triangle = 0.5*c*d
+
+print("The area of square is:", Area_of_square)
+print("The area of triangle is:", Area_of_triangle)</code></pre>
+             </div>
+          </details>
+
+          <details>
+            <summary>Compound Interest</summary>
+             <div class="details-content">
+                <pre><code class="language-python">
+P = int(input("Enter value for P"))
+R = int(input("Enter value for R"))
+T = int(input("Enter value for T"))
+N = int(input("Enter value for N"))
+
+print("A = P*(1 + R/N)**(N*T)")
+A = P*(1 + R/N)**(N*T)
+print("The Amount is:", A)
+
+print("CI = A - P")
+CI = A - P
+print("The CI is:", CI)
+                </code></pre>
+             </div>
+          </details>
+
+          <details>
+            <summary>Choose Area or Perimeter</summary>
+             <div class="details-content">
+                <pre><code class="language-python">L = float(input("Enter the length of the rectangle: "))
+B = float(input("Enter the breadth of the rectangle: "))
+
+print("1 For area")
+print("2 For perimeter")
+
+choice = input("Enter your choice {1 or 2}: ")
+
+if choice == '1':
+    area = L * B
+    print("Area of the rectangle is", area)
+elif choice == '2':
+    perimeter = 2 * (L + B)
+    print("Perimeter of the rectangle is", perimeter)
+else:
+    print("Invalid choice")</code></pre>
+             </div>
+          </details>
+
+          <details>
+            <summary>Basic Calculator</summary>
+             <div class="details-content">
+                <pre><code class="language-python">
+# This function adds two numbers
+def add(x, y):
+    return x + y
+
+def subtract(x, y):
+    return x - y
+
+def multiply(x, y):
+    return x * y
+
+def divide(x, y):
+    return x / y
+
+print("Select operation:")
+print("1. Add")
+print("2. Subtract")
+print("3. Multiply")
+print("4. Divide")
+
+while True:
+    choice = input("Enter choice (1/2/3/4): ")
+
+    if choice in ('1', '2', '3', '4'):
+        try:
+            num1 = float(input("Enter first number: "))
+            num2 = float(input("Enter second number: "))
+        except ValueError:
+            print("Invalid input. Please enter a number.")
+            continue
+
+        if choice == '1':
+            print(f"{num1} + {num2} = {add(num1, num2)}")
+        elif choice == '2':
+            print(f"{num1} - {num2} = {subtract(num1, num2)}")
+        elif choice == '3':
+            print(f"{num1} * {num2} = {multiply(num1, num2)}")
+        elif choice == '4':
+            if num2 != 0:
+                print(f"{num1} / {num2} = {divide(num1, num2)}")
+            else:
+                print("Error: Division by zero is undefined.")
+
+        next_calculation = input("Do you want to perform another calculation? (yes/no): ")
+        if next_calculation.lower() != 'yes':
+            break
+    else:
+        print("Invalid Input")
+                </code></pre>
+             </div>
+          </details>
+      </div>
+    </details>
+
+    <details>
+      <summary>Games & Fun</summary>
+       <div class="details-content">
+          <details>
+            <summary>Rock Paper Scissors</summary>
+             <div class="details-content">
+                <pre><code class="language-python">import random
+
+choices = ["rock", "paper", "scissors"]
+
+while True:
+    user_choice = input("Enter rock, paper, or scissors (or 'quit' to stop): ").lower()
+    if user_choice == 'quit':
+        break
+
+    if user_choice not in choices:
+        print("Invalid choice. Please try again.")
+        continue
+
+    computer_choice = random.choice(choices)
+    print("Computer chose:", computer_choice)
+
+    if user_choice == computer_choice:
+        print("It's a tie!")
+    elif (user_choice == "rock" and computer_choice == "scissors") or \
+         (user_choice == "paper" and computer_choice == "rock") or \
+         (user_choice == "scissors" and computer_choice == "paper"):
+        print("You win!")
+    else:
+        print("You lose!")
+                </code></pre>
+             </div>
+        </details>
+
+          <details>
+            <summary>Guess the Number</summary>
+             <div class="details-content">
+                <pre><code class="language-python">import random
+
+number_to_guess = random.randint(1, 100)
+attempts = 0
+
+while True:
+    try:
+        user_guess = int(input("Guess a number between 1 and 100: "))
+        attempts += 1
+
+        if user_guess < number_to_guess:
+            print("Too low! Try again.")
+        elif user_guess > number_to_guess:
+            print("Too high! Try again.")
+        else:
+            print(f"Congratulations! You've guessed the number {number_to_guess} in {attempts} attempts.")
+            break
+    except ValueError:
+        print("Please enter a valid integer.")</code></pre>
+             </div>
+          </details>
+          <details>
+            <summary>Tic Tak Toe Game with Computer and Score</summary>
+             <div class="details-content">
+                <pre><code class="language-python">
+import random
+
+def print_board(board):
+    print()
+    for i in range(3):
+        print(" | ".join(board[i]))
+        if i < 2:
+            print("--+---+--")
+    print()
+
+def check_win(board, player):
+    for i in range(3):
+        if all([cell == player for cell in board[i]]):
+            return True
+        if all([board[j][i] == player for j in range(3)]):
+            return True
+    if all([board[i][i] == player for i in range(3)]) or \
+       all([board[i][2-i] == player for i in range(3)]):
+        return True
+    return False
+
+def get_available_moves(board):
+    return [(i, j) for i in range(3) for j in range(3) if board[i][j].isdigit()]
+
+def player_move(board):
+    while True:
+        try:
+            move = int(input("Enter your move (1-9): ")) - 1
+            if move < 0 or move > 8:
+                print("Invalid input. Try again.")
+                continue
+            i, j = divmod(move, 3)
+            if board[i][j].isdigit():
+                board[i][j] = 'X'
+                break
+            else:
+                print("Cell already taken. Try another.")
+        except ValueError:
+            print("Invalid input. Enter a number between 1 and 9.")
+
+def computer_move(board):
+    print("Computer's move:")
+    # Try to win
+    for i, j in get_available_moves(board):
+        board[i][j] = 'O'
+        if check_win(board, 'O'):
+            return
+        board[i][j] = str(i * 3 + j + 1)
+    # Try to block
+    for i, j in get_available_moves(board):
+        board[i][j] = 'X'
+        if check_win(board, 'X'):
+            board[i][j] = 'O'
+            return
+        board[i][j] = str(i * 3 + j + 1)
+    # Random move
+    i, j = random.choice(get_available_moves(board))
+    board[i][j] = 'O'
+
+
+def is_draw(board):
+    return all([not cell.isdigit() for row in board for cell in row])
+
+def play_round():
+    board = [[str(i * 3 + j + 1) for j in range(3)] for i in range(3)]
+    print_board(board)
+    while True:
+        player_move(board)
+        print_board(board)
+        if check_win(board, 'X'):
+            print("You win this round!")
+            return 'Player'
+        if is_draw(board):
+            print("This round is a draw!")
+            return 'Draw'
+
+        computer_move(board)
+        print_board(board)
+        if check_win(board, 'O'):
+            print("Computer wins this round!")
+            return 'Computer'
+        if is_draw(board):
+            print("This round is a draw!")
+            return 'Draw'
+
+def tic_tac_toe():
+    scores = {'Player': 0, 'Computer': 0, 'Draw': 0}
+    print("Welcome to Tic Tac Toe with Score!")
+    while True:
+        result = play_round()
+        scores[result] += 1
+        print("\nScoreboard:")
+        print(f"You: {scores['Player']} | Computer: {scores['Computer']} | Draws: {scores['Draw']}")
+
+        again = input("\nDo you want to play another round? (y/n): ").lower()
+        if again != 'y':
+            print("Thanks for playing!")
+            break
+
+if __name__ == "__main__":
+    tic_tac_toe()
+                </code></pre>
+             </div>
+          </details>
+       </div>
+    </details>
+    <details>
+        <summary>Quizes</summary>
+        <details>
+            <summary>Simple Quiz</summary>
+             <div class="details-content">
+                <pre><code class="language-python">score = 0
+
+print("Welcome to the Simple Quiz!")
+
+print("1. What is the capital of France?")
+print("a) Berlin")
+print("b) Madrid")
+print("c) Paris")
+answer = input("Your answer: ").lower()
+
+if answer == 'c':
+    print("Correct!")
+    score += 1
+else:
+    print("Wrong! The correct answer is c) Paris.")
+
+print("2. What is 2 + 2?")
+print("a) 3")
+print("b) 4")
+print("c) 5")
+answer = input("Your answer: ").lower()
+
+if answer == 'b':
+    print("Correct!")
+    score += 1
+else:
+    print("Wrong! The correct answer is b) 4.")
+
+print(f"Your total score is {score} out of 2.")
+
+if score == 2:
+    print("Excellent! You're a quiz master.")
+elif score == 1:
+    print("Good job! You have potential.")
+else:
+    print("Better luck next time!")
+                </code></pre>
+             </div>
+          </details>
+          <details>
+            <summary>Nationalism Quiz</summary>
+            <pre><code>
+def run_quiz():
+    """Runs a quiz on the chapter 'Nationalism in India'."""
+
+    score = 0
+    # Question 1
+    print("\nQuestion 1: What does the term 'nationalism' primarily refer to?")
+    print("a) Loyalty to a local community")
+    print("b) A feeling of pride, unity, and allegiance to one's nation")
+    print("c) Economic development of a country")
+    print("d) Political ideologies of a specific party")
+    answer1 = input("Your answer (a, b, c, or d): ").lower()
+    if answer1 == 'b':
+        print("Correct!")
+        score += 1
+    else:
+        print("Incorrect.")
+
+    # Question 2
+    print("\nQuestion 2: Which event is considered the trigger for the rise of nationalism in India?")
+    print("a) The Revolt of 1857")
+    print("b) Partition of Bengal")
+    print("c) The First World War")
+    print("d) The launch of the Non-Cooperation Movement")
+    answer2 = input("Your answer (a, b, c, or d): ").lower()
+    if answer2 == 'c':
+        print("Correct!")
+        score += 1
+    else:
+        print("Incorrect.")
+
+    # Question 3
+    print("\nQuestion 3: What was the main reason for launching the Non-Cooperation Movement?")
+    print("a) To demand complete independence immediately")
+    print("b) To support the British war effort")
+    print("c) To protest against the unjust policies of the British government and demand self-governance")
+    print("d) To promote economic reforms")
+    answer3 = input("Your answer (a, b, c, or d): ").lower()
+    if answer3 == 'c':
+        print("Correct!")
+        score += 1
+    else:
+        print("Incorrect.")
+
+    # Question 4
+    print("\nQuestion 4: Who founded the Swaraj Party?")
+    print("a) Mahatma Gandhi and Jawaharlal Nehru")
+    print("b) C.R. Das and Motilal Nehru")
+    print("c) Subhas Chandra Bose and Sardar Patel")
+    print("d) Rajendra Prasad and Rajagopalachari")
+    answer4 = input("Your answer (a, b, c, or d): ").lower()
+    if answer4 == 'b':
+        print("Correct!")
+        score += 1
+    else:
+        print("Incorrect.")
+
+    # Question 5
+    print("\nQuestion 5: The Simon Commission was boycotted because:")
+    print("a) It was formed in Britain")
+    print("b) It supported the Indian National Congress")
+    print("c) It had no Indian members")
+    print("d) It recommended the partition of India")
+    answer5 = input("Your answer (a, b, c, or d): ").lower()
+    if answer5 == 'c':
+        print("Correct!")
+        score += 1
+    else:
+        print("Incorrect.")
+
+    # Question 6
+    print("\nQuestion 6: What was the main objective of the Salt Satyagraha?")
+    print("a) To protest against the tax on land")
+    print("b) To support the British salt industry")
+    print("c) To protest against the British monopoly on salt production")
+    print("d) To demand separate electorates")
+    answer6 = input("Your answer (a, b, c, or d): ").lower()
+    if answer6 == 'c':
+        print("Correct!")
+        score += 1
+    else:
+        print("Incorrect.")
+
+    # Question 7
+    print("\nQuestion 7: Who organized the Dalits into the Depressed Classes Association in 1930?")
+    print("a) Mahatma Gandhi")
+    print("b) Jawaharlal Nehru")
+    print("c) Dr. B.R. Ambedkar")
+    print("d) Vallabhbhai Patel")
+    answer7 = input("Your answer (a, b, c, or d): ").lower()
+    if answer7 == 'c':
+        print("Correct!")
+        score += 1
+    else:
+        print("Incorrect.")
+
+    # Question 8
+    print("\nQuestion 8: The Gandhi-Irwin Pact pertained to:")
+    print("a) The partition of India")
+    print("b) The Civil Disobedience Movement")
+    print("c) The Non-Cooperation Movement")
+    print("d) The Khilafat Movement")
+    answer8 = input("Your answer (a, b, c, or d): ").lower()
+    if answer8 == 'b':
+        print("Correct!")
+        score += 1
+    else:
+        print("Incorrect.")
+
+    # Question 9
+    print("\nQuestion 9: What does the term 'begar' refer to?")
+    print("a) Tax on agricultural produce")
+    print("b) Forced labor without payment")
+    print("c) A type of salt")
+    print("d) A religious tax")
+    answer9 = input("Your answer (a, b, c, or d): ").lower()
+    if answer9 == 'b':
+        print("Correct!")
+        score += 1
+    else:
+        print("Incorrect.")
+
+    # Question 10
+    print("\nQuestion 10: Which of the following was a consequence of the First World War on India?")
+    print("a) Decrease in taxes")
+    print("b) Increase in defense expenditure and introduction of income tax")
+    print("c) Promotion of Indian industries")
+    print("d) Better agricultural output")
+    answer10 = input("Your answer (a, b, c, or d): ").lower()
+    if answer10 == 'b':
+        print("Correct!")
+        score += 1
+    else:
+        print("Incorrect.")
+
+    # True/False Questions
+    print("\nTrue/False Questions:")
+
+    # Question 11
+    print("\nQuestion 11: Nationalism emerged in India only after the First World War. (True/False)")
+    answer11 = input("Your answer (True/False): ").lower()
+    if answer11 == 'false':
+        print("Correct!")
+        score += 1
+    else:
+        print("Incorrect.")
+
+    # Question 12
+    print("\nQuestion 12: The Non-Cooperation Movement advocated for violent methods to achieve independence. (True/False)")
+    answer12 = input("Your answer (True/False): ").lower()
+    if answer12 == 'false':
+        print("Correct!")
+        score += 1
+    else:
+        print("Incorrect.")
+
+    # Question 13
+    print("\nQuestion 13: The Simon Commission was welcomed by all political parties in India. (True/False)")
+    answer13 = input("Your answer (True/False): ").lower()
+    if answer13 == 'false':
+        print("Correct!")
+        score += 1
+    else:
+        print("Incorrect.")
+
+    # Question 14
+    print("\nQuestion 14: The Salt Satyagraha started from Sabarmati Ashram and ended in Dandi. (True/False)")
+    answer14 = input("Your answer (True/False): ").lower()
+    if answer14 == 'true':
+        print("Correct!")
+        score += 1
+    else:
+        print("Incorrect.")
+
+    # Question 15
+    print("\nQuestion 15: The Muslim League supported the idea of a united India throughout the freedom struggle. (True/False)")
+    answer15 = input("Your answer (True/False): ").lower()
+    if answer15 == 'false':
+        print("Correct!")
+        score += 1
+    else:
+        print("Incorrect.")
+
+    # Display final score
+    print("\nQuiz complete!")
+    print(f"Your final score is: {score}/15")
+
+# Run the quiz
+run_quiz()
+
+            </code></pre>
+          </details>
+    </details>
+</details>
+<details>
+    <summary>From IP tution</summary>
+    <main>
+        <details>
+            <summary>Student Report Generator</summary>'
+            <div class="details-content">
+                <pre><code class="language-python">
+                    <p>
+Name,English,Political Science,History,Physical Education,Informatics Practices<br>
+Khushluck,11,14,21,13,27<br>
+Aayushi,17,19,22,15,24<br>
+Rohan,14,16,19,12,25<br>
+Sneha,20,18,23,20,29<br>
+Aarav,12,15,17,14,21<br>
+Meera,18,20,24,16,30<br>
+Pranav,13,14,20,15,23<br>
+Diya,15,17,22,18,26<br>
+                    </p>
+                    <pre><code>
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load student data from CSV file
+data = pd.read_csv('Book1.csv')
+
+def display_menu():
+    print("\n--- Student Performance Analyzer ---")
+    print("1. View All Records")
+    print("2. Student Wise Average")
+    print("3. Subject Wise Average")
+    print("4. Highest and Lowest Scorers")
+    print("5. Visualize Subject Wise Performance")
+    print("6. Search Student Record")
+    print("0. Exit")
+
+def view_all_records():
+    print("\nAll Student Records:\n")
+    print(data)
+
+def student_wise_average():
+    print("\nStudent Wise Averages:\n")
+    data['Average'] = data.iloc[:, 1:].mean(axis=1)
+    print(data[['Name', 'Average']])
+
+def subject_wise_average():
+    print("\nSubject Wise Averages:\n")
+    print(data.iloc[:, 1:].mean())
+
+def high_low_scores():
+    print("\nTop and Bottom Performers in Each Subject:\n")
+    for subject in data.columns[1:]:
+        top_student = data.loc[data[subject].idxmax()]['Name']
+        low_student = data.loc[data[subject].idxmin()]['Name']
+        print(f"{subject}: Highest - {top_student}, Lowest - {low_student}")
+
+def visualize_subject_performance():
+    subjects = data.columns[1:]
+    avg_scores = data[subjects].mean()
+    
+    plt.figure(figsize=(8, 5))
+    plt.bar(subjects, avg_scores, color='skyblue')
+    plt.title('Average Scores by Subject')
+    plt.xlabel('Subjects')
+    plt.ylabel('Average Score')
+    plt.grid(axis='y')
+    plt.tight_layout()
+    plt.show()
+
+def search_student():
+    name = input("Enter student name to search: ").strip().capitalize()
+    result = data[data['Name'] == name]
+    if not result.empty:
+        print("\nStudent Record:\n", result)
+    else:
+        print("Student not found!")
+
+# Main Program Loop
+while True:
+    display_menu()
+    choice = input("Enter your choice: ")
+
+    if choice == '1':
+        view_all_records()
+    elif choice == '2':
+        student_wise_average()
+    elif choice == '3':
+        subject_wise_average()
+    elif choice == '4':
+        high_low_scores()
+    elif choice == '5':
+        visualize_subject_performance()
+    elif choice == '6':
+        search_student()
+    elif choice == '0':
+        print("Exiting program.")
+        break
+    else:
+        print("Invalid choice. Please enter a valid option.")
+
+                    </code></pre>'
+        </details>
+        </code></pre>
+        <details>
+        <summary>List</summary>
+        <pre><code>
+#2 types of list - numeric and string
+#Creating a simple list
+#Numeric list
+#no space between name of list
+numeric_list = [1 , 2, 3, 4, 5]
+#String list
+string_list = ["Coding", "Coding with Khushluck Singh"]
+#Printing the lists
+print("Numeric List:", numeric_list)
+print("String List:", string_list)
+#Creating a list with mixed data types
+mixed_list = ["d1", 2, 3.5, True]
+#Printing the mixed list
+print("Mixed List:", mixed_list)
+#Creating a long list
+long_list = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10,"Coding", "Python", "Khushluck Singh",True, False, None]
+#Printing the long list
+print("Long List:", long_list)
+#Creating a nested list
+#nested list contains a list inside a list
+nested_list = [1, 2, 3, ["a", "b", "c"], 4, 5]
+#Printing the nested list
+print("Nested List:", nested_list)
+        </code></pre>
+    </details>
+    </details>
+    </details>
+    <details>
+        <summary>Website</summary>
+        <details>
+            <summary>CSS for this website(used AI 5 to 10 times)</summary>
+            <pre><code>
+/* Base styles */
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #0f172a;
+  color: #f8fafc;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background: #1e293b;
+  padding: 20px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  color: #38bdf8;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 1.1rem;
+  color: #cbd5e1;
+}
+
+.centered-image {
+  max-width: 150px;
+  margin-top: 10px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #38bdf8;
+}
+
+a.about-button,
+a.tips-button,
+a.services-button,
+a.contact-button {
+  display: inline-block;
+  margin: 10px 8px;
+  padding: 12px 24px;
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-weight: bold;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+a:hover {
+  background-color: #0ea5e9;
+  transform: translateY(-2px);
+}
+
+/* Collapsible sections */
+details {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  margin: 10px 0;
+  padding: 10px;
+  transition: all 0.3s ease;
+}
+
+summary {
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #7dd3fc;
+}
+
+.details-content {
+  padding: 10px 0 0 15px;
+}
+
+/* Code blocks */
+pre {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  padding: 15px;
+  overflow-x: auto;
+  border-radius: 10px;
+  margin: 10px 0;
+  font-size: 0.95rem;
+  border-left: 4px solid #38bdf8;
+}
+
+/* Footer */
+footer {
+  background-color: #1e293b;
+  color: #cbd5e1;
+  text-align: center;
+  padding: 10px;
+  font-size: 0.9rem;
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 2rem;
+  }
+
+  .about-button,
+  .tips-button,
+  .services-button,
+  .contact-button {
+    font-size: 0.9rem;
+    padding: 10px 16px;
+  }
+
+  pre {
+    font-size: 0.85rem;
+  }
+}
+.code-container {
+  position: relative;
+  margin: 15px 0;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #38bdf8;
+  color: #0f172a;
+  border: none;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  z-index: 2;
+}
+
+.copy-btn:hover {
+  background-color: #0ea5e9;
+}
+
+.code-container pre {
+  padding-top: 40px; /* to ensure button doesn't overlap code */
+}
+#particles-js {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  top: 0;
+  left: 0;
+}
+
+            </code></pre>
+        </details>
+        <details>
+            <summary>JavaScript for this website</summary>
+            <pre><code>
+                    // Copy code button
+    document.querySelectorAll('pre').forEach((pre) => {
+      const button = document.createElement('button');
+      button.className = 'copy-btn';
+      button.textContent = 'Copy';
+      pre.appendChild(button);
+
+      button.addEventListener('click', () => {
+        const code = pre.querySelector('code');
+        navigator.clipboard.writeText(code.innerText).then(() => {
+          button.textContent = 'Copied!';
+          setTimeout(() => (button.textContent = 'Copy'), 2000);
+        });
+      });
+    });
+
+    // Search filter
+    const searchInput = document.getElementById('search');
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        const query = searchInput.value.toLowerCase();
+        document.querySelectorAll('.code-snippet').forEach((snippet) => {
+          const title = snippet.getAttribute('data-title').toLowerCase();
+          snippet.style.display = title.includes(query) ? 'block' : 'none';
+        });
+      });
+  }
+            </code></pre>
+            </summary>
+        </details>
+        <details>
+            <summary>Images used and not used Images</summary>
+            <ol class="image-list">
+                <br><p>used image</p><br>
+                <li><img src="download (3).jpg" alt="centered image" class="centered-image"></li>
+                <br><p>not used image</p><br>
+                <li><img src="1_3gRgL3P5jHtk6egLKQQhWA.jpg" alt="centered image" class="centered-image"></li>
+            </ol class="image-list">>
+        </details>
+    </details>
+  </main>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="js.js"></script>
+
+  <footer bg-color="#f1f1f1" style="text-align: center; padding: 10px; position: fixed; width: 100%; bottom: 0;">
+    &copy; 2025 Python Hub. Built for learning and fun. Made by Khushluck Singh
+  </footer>
+
+  <!-- Link to Highlight.js library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+  <script src="js.js"></script>

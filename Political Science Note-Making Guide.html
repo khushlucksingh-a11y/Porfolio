@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Political Science Note‑Taking Mastery</title>
+  <meta name="description" content="Master Political Science note-taking: constitutions, cases, amendments, mnemonics, grids, and more!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg: #0f172a;
+      --brand:#2563eb;
+      --brand-2:#eab308;
+      --accent:#10b981;
+      --text:#e5e7eb;
+      --card:#142048;
+      --radius: 14px;
+    }
+    body{
+      margin:0;font-family:Inter,sans-serif;color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(37,99,235,.22), transparent 60%),
+        radial-gradient(850px 320px at 80% 10%, rgba(234,179,8,.15), transparent 60%),
+        linear-gradient(180deg,#0e1538 0%,var(--bg) 100%);
+      background-attachment:fixed;min-height:100vh;
+    }
+    a{text-decoration:none;color:inherit}
+    .wrap{max-width:1200px;margin:0 auto;padding:24px}
+    header{position:sticky;top:0;z-index:60;background:rgba(11,16,36,.92);border-bottom:1.5px solid rgba(37,99,235,.16);}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px;font-size:1.1rem}
+    .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(120deg,#2563eb,#eab308,#10b981,#2563eb);
+      background-image:url("https://img.icons8.com/fluency/48/gavel.png");background-size:83%;background-repeat:no-repeat;background-position:center;}
+    .nav .links{display:flex;gap:18px;font-weight:600;font-size:.97rem;opacity:.96;align-items:center;}
+    .nav .links a{padding:8px 11px;border-radius:10px;transition:background .2s;}
+    .nav .links a:hover{background:rgba(37,99,235,.14);}
+    .cta{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(130deg,var(--brand),var(--brand-2));padding:10px 16px;
+      border-radius:12px;font-weight:700;box-shadow:0 10px 20px rgba(37,99,235,.18)}
+    .hero{display:grid;grid-template-columns: 1.1fr .9fr;gap:28px;align-items:center;padding:56px 24px 28px;}
+    @media (max-width:900px){.hero{grid-template-columns: 1fr;}}
+    .hero h1{font-family:Nunito,Inter,sans-serif;font-weight:800;margin:0 0 16px;font-size:clamp(2rem, 3.8vw + 1rem, 3.3rem);}
+    .gradient{background:linear-gradient(135deg,#fff,#dbeafe 40%,#eab308);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    .badge{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:#172048;background:linear-gradient(135deg,#e0e7ff,#fde68a);border-radius:999px;padding:8px 14px;margin-bottom:14px}
+    .hero-card{background:radial-gradient(600px 300px at 100% 0%,rgba(37,99,235,.14),transparent),linear-gradient(180deg,#1e274f,#111827);border-radius:var(--radius);box-shadow:0 6px 24px rgba(16,23,43,.13);padding:18px;}
+    .grid-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;}
+    .card{background:linear-gradient(180deg,rgba(234,179,8,.028),rgba(37,99,235,.012));
+      border:1.5px solid rgba(37,99,235,.21);border-radius:16px;padding:18px 15px 14px 17px;box-shadow:0 6px 16px rgba(0,0,0,.19);transition:.15s;}
+    .card h3{display:flex;align-items:center;gap:10px;margin:0 0 8px 0;font-size:1.06em;}
+    .subfeature{margin:4px 0 11px 0;color:#fde68a;font-size:1em;font-weight:700;}
+    .small{font-size:.92em;opacity:0.95;}
+    .muted{color:#dbeafe;opacity:.89;}
+    .pills-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0 1px;}
+    .pill{background:#222f50;color:#fff;border-radius:20px;padding:6px 11px;font-size:.97em;font-weight:600;border:1px solid #333d70;margin-bottom:2px;}
+    .emoji{font-size:1.25em;margin-right:4px;}
+    .btn, .print-btn, .download-btn, .copy-btn, .btn-row .btn{
+      background: linear-gradient(90deg, #2563eb 50%, #06b6d4 100%);
+      color: #fff; border: none; border-radius: 12px; font-size: 1em;
+      font-weight: 700; padding: 9px 20px; margin: 4px 0; box-shadow: 0 4px 20px rgba(37,99,235,0.13);
+      cursor: pointer; outline: none; transition: background 0.16s, transform 0.12s, box-shadow 0.12s; letter-spacing: .01em; min-width: 96px;
+    }
+    .btn:active, .print-btn:active, .download-btn:active, .copy-btn:active{
+      background: linear-gradient(90deg, #1e40af 50%, #0891b2 100%); transform: scale(0.97);}
+    .btn:hover,.print-btn:hover,.download-btn:hover,.copy-btn:hover{
+      background: linear-gradient(90deg, #06b6d4 60%, #2563eb 100%);
+      box-shadow: 0 6px 28px rgba(37,99,235,0.21); color:#fff;}
+    .btn-row{display:flex;flex-wrap:wrap;gap:13px;margin-left:-3px;}
+    .copy-btn{margin-left:8px;}
+    .copied-msg{display:inline-block;font-size:.88em;color:#eab308;margin-left:10px;}
+    .accordion{border-radius:12px;margin:18px 0;box-shadow:0 3px 14px rgba(50,15,66,.10);}
+    .accordion-item{background:linear-gradient(120deg,#1d253c 60%,#0b1228 120%);border:1.5px solid #25185f;margin-top:2px;}
+    .accordion-title{cursor:pointer;padding:13px 17px;font-weight:700;font-size:1.04em;position:relative;display:flex;align-items:center;justify-content:space-between;}
+    .accordion-title:after{content:"+";font-size:1.27em;margin-left:7px;color:var(--brand);}
+    .accordion-title.active:after{content:"–";color:var(--brand-2);}
+    .accordion-content{max-height:0;overflow:hidden;transition:max-height .36s;font-size:1em;padding:0 18px;}
+    .accordion-content.open{padding-top:8px;padding-bottom:14px;max-height:450px;}
+    .practice-area{display:flex;flex-direction:column;gap:5px;margin:14px 0 20px;}
+    .practice-area textarea{background:#1b2440;color:#fff;border:1.5px solid #2563eb;padding:12px 10px;border-radius:11px;min-height:76px;font-size:1em;resize:vertical;}
+    .practice-controls{display:flex;align-items:center;gap:8px;}
+    .practice-controls button{background:#eab308;color:#222;font-weight:700;padding:6px 14px;border-radius:9px;}
+    .practice-controls .reset-btn{background:#111834;color:#fff!important;}
+    .practice-controls .saved{color:#10b981;font-size:.93em;margin-left:8px;}
+    .code{margin:13px 0 0 0;background:#111827;border-radius:10px;padding:10px 12px;color:#eab308;font-size:1em;overflow-x:auto;}
+    .divider{height:1.2px;padding:0;margin:17px 0 12px 0;background:linear-gradient(90deg,#2563eb,#eab308);}
+    .table{width:100%;border-collapse:collapse;border-radius:12px;overflow:hidden;}
+    .table th,.table td{padding:12px 14px;border-bottom:1px solid #1b2440;text-align:left;}
+    .table th{background:rgba(234,179,8,.09);}
+    .tag{background:rgba(37,99,235,.08);border:1px solid #eab308;color:#eab308;padding:6px 10px;border-radius:999px;font-weight:700;font-size:.84em;}
+    @media (max-width:600px){.wrap{padding:11px;} .hero{padding:27px 2px 9px;} .grid-cards{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav wrap">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Political Science Note‑Taking Mastery</span>
+      </div>
+      <nav class="links" aria-label="Primary" id="mainnav">
+        <a href="#start">Start</a>
+        <a href="#themes">Key Themes</a>
+        <a href="#structures">Structures</a>
+        <a href="#mnemonics">Mnemonics</a>
+        <a class="cta" href="#templates">Get Templates</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" id="start">
+      <div>
+        <span class="badge">Beginner‑friendly • Exam‑ready</span>
+        <h1><span class="gradient">Master Pol. Science Notes</span> with smart, structured methods</h1>
+        <p>Learn to take powerful notes covering constitutions, government, amendments, rights, policies, and cases—using smart grids, memory tricks, and clear organization.</p>
+      </div>
+      <aside class="hero-card" aria-label="At a glance">
+        <div class="grid-cards">
+          <div class="card">
+            <h3><span class="emoji">📜</span> Focus on</h3>
+            <div class="subfeature"><b>Constitutions, Governance, Rights & Duties</b></div>
+            <div class="small muted">Track key laws, amendments, government models, principles, and changes.</div>
+          </div>
+          <div class="card">
+            <h3><span class="emoji">⚖️</span> Abbreviations & Symbols</h3>
+            <div class="pills-row">
+              <span class="pill">gov.</span>
+              <span class="pill">jud.</span>
+              <span class="pill">exec.</span>
+              <span class="pill">leg.</span>
+              <span class="pill">Art.</span>
+              <span class="pill">⇑</span>
+              <span class="pill">⇓</span>
+              <span class="pill">⇒</span>
+              <span class="pill">≠</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3><span class="emoji">🔗</span> Structures that work</h3>
+            <div class="small muted">Flowcharts • Comparison tables • Timelines • Mind Maps</div>
+          </div>
+          <div class="card">
+            <h3><span class="emoji">🔁</span> Summaries & Mnemonics</h3>
+            <div class="small muted">2–3 line recap, memory tricks (e.g. FRESH for Fundamental Rights)</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+    <div class="accordion" id="faqs">
+      <div class="accordion-item">
+        <div class="accordion-title" tabindex="0">How to summarize legal content?</div>
+        <div class="accordion-content">Identify main Article/section, write 1–2 sentence core point, mention examples/landmark cases only if critical.</div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-title" tabindex="0">Best way to compare governments or policies?</div>
+        <div class="accordion-content">Use tables or charts (see below)—use arrows and highlights for differences.</div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-title" tabindex="0">How to memorize amendments or rights?</div>
+        <div class="accordion-content">Make mnemonics (like FRESH), highlight the number of Article, and map its impact briefly.</div>
+      </div>
+    </div>
+    <section class="content" id="quick-steps">
+      <h2>Quick Steps for Political Science Notes</h2>
+      <ol class="list">
+        <li>Read the law/article/lesson carefully.</li>
+        <li>Write only core facts: Which Article? What principle? Example?</li>
+        <li>Use short forms and symbols (Art. 14⇔Equality).</li>
+        <li>Lay out info: Topic → Sub-point → Example/case.</li>
+        <li>Use comparison tables (see below) and flowcharts for processes.</li>
+        <li>Summarize each concept, Act, or principle in 2–3 lines.</li>
+        <li>Create a mnemonic for rights, amendments, cases, etc.</li>
+      </ol>
+      <div class="practice-area">
+        <label>📝 Practice: Summarize a Supreme Court verdict</label>
+        <textarea id="ps-practice1"></textarea>
+        <div class="practice-controls">
+          <button onclick="savePractice('ps-practice1')">💾 Save</button>
+          <button onclick="clearPractice('ps-practice1')" class="reset-btn">Reset</button>
+          <span class="saved" id="ps-practice1-saved"></span>
+        </div>
+      </div>
+    </section>
+    <section class="content" id="themes">
+      <h2>Key Themes</h2>
+      <ul class="list">
+        <li>Constitutional structure: Federalism, separation of powers, amendments.</li>
+        <li>Fundamental Rights, Duties, and Directive Principles.</li>
+        <li>Roles: Legislature, Executive, Judiciary.</li>
+        <li>Major government acts, landmark cases.</li>
+      </ul>
+    </section>
+    <section class="content" id="structures">
+      <h2>Structures That Work</h2>
+      <div class="two-col">
+        <div>
+          <h3>Comparison Table Example</h3>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Branch</th>
+                <th>Power/Function</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Legislature</td>
+                <td>Makes laws</td>
+                <td>Parliament</td>
+              </tr>
+              <tr>
+                <td>Executive</td>
+                <td>Implements laws</td>
+                <td>President, PM</td>
+              </tr>
+              <tr>
+                <td>Judiciary</td>
+                <td>Interprets laws</td>
+                <td>Supreme Court</td>
+              </tr>
+            </tbody>
+          </table>
+          <h3>Flowchart: Passing a Bill</h3>
+          <div class="code">Draft Bill ➡️ Lok Sabha approval ➡️ Rajya Sabha approval ➡️ President assent ➡️ Law enacted</div>
+        </div>
+        <div>
+          <h3>Mind Map: Directive Principles</h3>
+          <div class="code">
+Socio-Economic Goals<br>
+ |-- Welfare State<br>
+ |-- Equal pay<br>
+ |-- Free legal aid<br>
+ |-- Promotion of education<br>
+ |-- Environmental protection
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="content" id="mnemonics">
+      <h2>Mnemonics & Summaries</h2>
+      <div class="grid-cards">
+        <div class="card">
+          <h3>Mnemonic: FRESH for Fundamental Rights
+            <button class="copy-btn" onclick="copyText(event,'Freedom / Religion / Equality / Speech / Habeas Corpus')">Copy</button>
+          </h3>
+          <div class="small muted">Freedom, Religion, Equality, Speech, Habeas Corpus</div>
+        </div>
+        <div class="card">
+          <h3>Summary Example</h3>
+          <div class="small muted">Art. 21: No person shall be deprived of his life or personal liberty except according to procedure established by law.</div>
+        </div>
+      </div>
+    </section>
+    <section class="content" id="templates">
+      <h2>Templates & Downloads</h2>
+      <div class="grid-cards">
+        <div class="card">
+          <h3>Case Note Template
+            <button class="copy-btn" onclick="copySiblingCode(this)">Copy</button>
+          </h3>
+          <pre class="code">Case/Law:
+Which Article?:
+Principle:
+Key Decision:
+Example/Case Law:
+Summary (2-3 lines):</pre>
+        </div>
+        <div class="card">
+          <h3>Comparison Table
+            <button class="copy-btn" onclick="copySiblingCode(this)">Copy</button>
+          </h3>
+          <pre class="code">Topic A | Topic B | Topic C
+Definition | Definition | Definition
+Branch | Branch | Branch
+Power | Power | Power</pre>
+        </div>
+        <div class="card">
+          <h3>Govt. Process (flow)
+            <button class="copy-btn" onclick="copySiblingCode(this)">Copy</button>
+          </h3>
+          <pre class="code">Draft ➡️ Approval ➡️ Amendment ➡️ President ➡️ Law</pre>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <p class="tip">Export templates as TXT or print for revision.</p>
+      <div class="btn-row">
+        <button class="btn" id="export">Export Templates (TXT)</button>
+        <a class="btn" href="#start">Back to Top</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <p><b>Political Science Note‑Taking Mastery</b> — Study smart, score higher.</p>
+      <p class="small">© 2025 Political Science Note‑Taking Mastery • Made for learning.</p>
+    </div>
+  </footer>
+  <script>
+    // Accordion
+    document.querySelectorAll('.accordion-title').forEach(function(t){
+      t.addEventListener('click',toggleAccordion,false);
+      t.addEventListener('keypress',function(e){if(e.key==="Enter"||e.key===" "){toggleAccordion.call(this,e);}});
+    });
+    function toggleAccordion(e){
+      let t=this,next=this.nextElementSibling;
+      let open=next.classList.contains('open');
+      document.querySelectorAll('.accordion-content').forEach(c=>c.classList.remove('open'));
+      document.querySelectorAll('.accordion-title').forEach(c=>c.classList.remove('active'));
+      if(!open){next.classList.add('open');t.classList.add('active');}
+    }
+    // Practice note area with LocalStorage
+    function savePractice(id){
+      localStorage.setItem('ps-'+id,document.getElementById(id).value);
+      document.getElementById(id+'-saved').textContent='Saved!';
+      setTimeout(()=>{document.getElementById(id+'-saved').textContent='';},1300);
+    }
+    function clearPractice(id){
+      localStorage.removeItem('ps-'+id); document.getElementById(id).value='';
+    }
+    setTimeout(()=>{
+      document.querySelectorAll('.practice-area textarea').forEach(t=>{
+        let v=localStorage.getItem('ps-'+t.id); if(v)t.value=v;
+      });
+    },10);
+    // Copy to clipboard
+    function copyText(e,txt){navigator.clipboard.writeText(txt).then(()=>showCopiedMsg(e.target));}
+    function copySiblingCode(btn){
+      let txt=btn.parentNode.querySelector('pre,code').innerText;
+      navigator.clipboard.writeText(txt).then(()=>showCopiedMsg(btn));
+    }
+    function showCopiedMsg(btn){
+      if(btn){let m=document.createElement('span');m.className='copied-msg';m.textContent='Copied!';btn.parentNode.appendChild(m);
+        setTimeout(()=>{try{m.remove();}catch{}},1100);}
+    }
+    // Template Export (TXT)
+    (function(){
+      const btn = document.getElementById('export');
+      if(!btn) return;
+      btn.addEventListener('click', () => {
+        const blocks = Array.from(document.querySelectorAll('#templates .card .code'))
+          .map(el => el.innerText.trim());
+        const content = [
+          '--- Case Note Template ---',
+          blocks[0] || '',
+          '',
+          '--- Comparison Table ---',
+          blocks[1] || '',
+          '',
+          '--- Govt. Process (flow) ---',
+          blocks[2] || ''
+        ].join('\n');
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'polsci-note-templates.txt';
+        document.body.appendChild(a); a.click();
+        setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
+      });
+    })();
+  </script>
+</body>
+</html>
